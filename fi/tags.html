@@ -1,0 +1,36 @@
+---
+layout: page
+title: Projektien tunnisteet
+image: 10.jpg
+permalink: /fi/tags/
+lang: fi
+alt_url: /tags/
+---
+{% assign lang_posts = site.posts | where: "lang", "fi" %}
+{% capture site_tags %}{% for post in lang_posts %}{% for tag in post.tags %}{{ tag }},{% endfor %}{% endfor %}{% endcapture %}
+{% assign tag_words = site_tags | split: ',' | uniq | sort %}
+
+<div class="tags">
+  <ul class="tags-list">
+  {% for this_word in tag_words %}
+    {% assign tagged_posts = lang_posts | where_exp: "item", "item.tags contains this_word" %}
+    <li class="tags-item"><a href="#{{ this_word | cgi_escape }}" class="tags-link">{{ this_word }} <span>{{ tagged_posts.size }}</span></a></li>
+  {% endfor %}
+  </ul>
+
+  <hr>
+
+  {% for this_word in tag_words %}
+    {% assign tagged_posts = lang_posts | where_exp: "item", "item.tags contains this_word" %}
+  <h2 class="tags-title" id="{{ this_word | cgi_escape }}">{{ this_word }}</h2>
+  <div class="tags-group">
+    {% for post in tagged_posts %}{% if post.title != null %}
+    <div class="tag-item">
+      <div class="tag-text">
+        <a class="tag-link" href="{{ root_url }}{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a> | <small><span class="tag-time"><i class="ion ion-md-time"></i>{% include read-time.html %}</span></small>
+      </div>
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+  {% endfor %}
+</div> <!-- /.tags -->

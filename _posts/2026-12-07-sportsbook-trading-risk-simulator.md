@@ -3,6 +3,8 @@ layout: post
 title: "Sportsbook Trading Risk Simulator (in development)"
 image: "/posts/sportsbook-simulator-title.png"
 tags: [SQL, PostgreSQL, Python, Risk]
+lang: en
+ref: sportsbook-simulator
 ---
 
 This project is in development, and the first release is planned for January 2027. This page describes what I am building and how I will test it. Code and results will follow in a public repository.

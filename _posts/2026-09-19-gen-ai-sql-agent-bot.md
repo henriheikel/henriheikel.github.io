@@ -3,6 +3,8 @@ layout: post
 title: Building an AI SQL Agent On A Live Cloud-Based Database
 image: "/posts/gen-ai-sql-agent-title-img.png"
 tags: [GenAI, SQL, Agents, Python, LangChain, PostgreSQL]
+lang: en
+ref: sql-agent-bot
 ---
 
 In this project we build a practical **SQL AI Agent** for our grocery retail client, capable of taking natural-language questions and turning them into accurate PostgreSQL queries against their database.

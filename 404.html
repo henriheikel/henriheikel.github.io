@@ -7,8 +7,12 @@ permalink: /404.html
     <div class="row">
         <div class="col col-12" style="text-align: center">
             <h2>404</h2>
-            <p>The requested page could not be found.</p>
-            <p><a href="{{site.baseurl}}/">Back to the home</a></p>
+            <p>{{ site.data.i18n.en.not_found_text }}</p>
+            <p><a href="{{ site.data.i18n.en.home_url | relative_url }}">{{ site.data.i18n.en.back_home }}</a></p>
+            <hr>
+            <p><strong>{{ site.data.i18n.fi.not_found_title }}</strong></p>
+            <p>{{ site.data.i18n.fi.not_found_text }}</p>
+            <p><a href="{{ site.data.i18n.fi.home_url | relative_url }}">{{ site.data.i18n.fi.back_home }}</a></p>
         </div>
     </div>
 </div>

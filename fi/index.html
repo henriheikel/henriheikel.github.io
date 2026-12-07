@@ -1,0 +1,17 @@
+---
+layout: default
+lang: fi
+alt_url: /
+---
+{% assign lang_posts = site.posts | where: "lang", "fi" %}
+<div class="container">
+    <div class="row">
+        <div class="col col-12 col-t-12">
+            <div class="row">
+                {% for post in lang_posts %}
+                    {% include post-card.html %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
