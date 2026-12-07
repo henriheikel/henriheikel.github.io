@@ -1,93 +1,93 @@
 ---
 layout: post
-title: Tekoälyavustaja asiakaspalveluun RAG-menetelmällä (Retrieval Augmented Generation)
+title: Asiakaspalvelun tekoälyavustaja RAG-menetelmällä
 image: "/posts/gen-ai-rag-title-img.png"
 tags: [GenAI, RAG, LLMs, Python, LangChain]
 lang: fi
 ref: rag-qa-bot
 ---
 
-Tässä projektissa rakennamme päivittäistavarakauppaa edustavalle asiakkaallemme tuotantotyyppisen tekoälyavustajan, joka vastaa asiakaspalvelun kysymyksiin **hakuun perustuvalla tekstin tuottamisella (Retrieval Augmented Generation, RAG)**.
+Rakensin tässä projektissa päivittäistavarakaupan asiakaspalveluun tekoälyavustajan, joka vastaa asiakkaiden kysymyksiin yrityksen omien ohjeiden perusteella. Menetelmä on **RAG (Retrieval Augmented Generation)**: kielimalli ei vastaa muistinsa varassa, vaan sille haetaan ensin kysymykseen sopivat kohdat yrityksen dokumenteista.
 
-Aloitamme RAG-järjestelmän ytimestä: se lataa sisäiset dokumentit, pilkkoo ne mielekkäisiin osiin (chunk), muuntaa osat upotuksiksi (embedding) vektoritietokantaan (vector database), hakee kysymykseen liittyvän sisällön ja tuottaa vastaukset, jotka nojaavat haettuun aineistoon.
+Aloitin perusversiosta. Se lataa sisäiset dokumentit, jakaa ne osiin, muuntaa osat vektoreiksi (embedding) ja tallentaa ne vektoritietokantaan (vector database). Kysymyksen tullessa se hakee osuvimmat kohdat ja muodostaa vastauksen niiden pohjalta.
 
-Sen jälkeen laajennamme avustajaa **keskustelumuistilla**. Malli pystyy käymään lyhyen, henkilökohtaisen keskustelun ja noudattaa silti tiukkoja sääntöjä siitä, mihin vastaukset saavat perustua.
+Sen jälkeen lisäsin avustajalle **keskustelumuistin**. Avustaja muistaa saman keskustelun aiemmat viestit, mutta vastaa edelleen vain dokumenttien perusteella.
 
 # Sisällys
 
-- [00. Projektin yleiskuva](#overview-main)
+- [00. Projekti lyhyesti](#overview-main)
     - [Tausta](#overview-context)
-    - [Toimenpiteet](#overview-actions)
+    - [Mitä tein](#overview-actions)
     - [Tulokset](#overview-results)
     - [Jatkokehitys](#overview-growth)
-- [01. Data](#data-overview)
-- [02. Mikä RAG on](#rag-overview)
-- [03. RAG-järjestelmän ydin](#rag-core)
-    - [API-avainten turvallinen käsittely](#rag-api)
+- [01. Aineisto](#data-overview)
+- [02. Miksi RAG](#rag-overview)
+- [03. Perusversion rakentaminen](#rag-core)
+    - [API-avaimet](#rag-api)
     - [Dokumenttien lataus](#rag-docs)
-    - [Dokumenttien pilkkominen](#rag-chunking)
-    - [Upotukset ja vektorivarasto](#rag-embeddings)
-    - [Kielimallin asetukset](#rag-llm)
-    - [Kehotepohja](#rag-prompt)
-    - [Hakukomponentti](#rag-retriever)
-    - [Koko RAG-putki](#rag-pipeline)
-- [04. Avustajalle muisti](#rag-memory)
+    - [Dokumenttien jakaminen osiin](#rag-chunking)
+    - [Vektorit ja vektoritietokanta](#rag-embeddings)
+    - [Kielimalli](#rag-llm)
+    - [Kehote](#rag-prompt)
+    - [Haku](#rag-retriever)
+    - [Koko ketju](#rag-pipeline)
+- [04. Keskustelumuisti](#rag-memory)
 - [05. Käyttö ja esimerkit](#rag-application)
-- [06. Haetun kontekstin tarkastelu](#rag-inspection)
+- [06. Mihin vastaus perustui](#rag-inspection)
 - [07. Jatkokehitys](#growth-next-steps)
 
 ___
 
-# 00. Projektin yleiskuva <a name="overview-main"></a>
+# 00. Projekti lyhyesti <a name="overview-main"></a>
 
 ### Tausta <a name="overview-context"></a>
 
-Asiakkaamme on päivittäistavarakauppa, jonka asiakaspalveluun tulee paljon kysymyksiä aukioloajoista, tuotteiden saatavuudesta, kotiinkuljetuksesta, kanta-asiakaskorteista, maksamisesta ja myymälöiden toiminnasta.
+Asiakas on päivittäistavarakauppa, jonka asiakaspalveluun tulee paljon kysymyksiä aukioloajoista, tuotteiden saatavuudesta, kotiinkuljetuksesta, kanta-asiakaskorteista, maksamisesta ja myymälöiden toiminnasta.
 
-Asiakas tarvitsee **tekoälyavustajan**, joka vastaa näihin kysymyksiin oikein, johdonmukaisesti ja turvallisesti ja käyttää vain hyväksyttyä sisäistä tietoa.
+Asiakas halusi **tekoälyavustajan**, joka vastaa näihin kysymyksiin oikein ja aina samalla tavalla ja käyttää vain hyväksyttyä sisäistä tietoa.
 
-### Toimenpiteet <a name="overview-actions"></a>
+### Mitä tein <a name="overview-actions"></a>
 
-Rakensimme kokonaisen RAG-järjestelmän, joka:
+Rakensin RAG-järjestelmän alusta loppuun. Se:
 
-* lataa asiakaspalvelun sisäisen dokumentaation
-* pilkkoo sen mielekkäisiin osiin
-* muuntaa osat tiheiksi vektoriupotuksiksi
-* tallentaa upotukset pysyvään vektoritietokantaan
-* hakee kysymyshetkellä vain olennaisimman sisällön
-* tuottaa vastaukset, jotka perustuvat tiukasti haettuun kontekstiin.
+* lataa asiakaspalvelun sisäiset ohjeet
+* jakaa ne järkeviin osiin
+* muuntaa osat vektoreiksi
+* tallentaa vektorit pysyvään vektoritietokantaan
+* hakee kysymyksen tullessa vain osuvimmat kohdat
+* muodostaa vastauksen pelkästään niiden pohjalta.
 
-Laajensimme projektia myös **keskustelumuistilla**. Sen ansiosta usean viestin keskustelu sujuu luontevammin, eikä avustaja silti keksi tietoja (hallusinoi).
+Lisäsin myös **keskustelumuistin**, jotta usean viestin keskustelu sujuu luontevammin. Avustaja ei silti keksi tietoja (hallusinoi).
 
-Kehityksen aikana lisäsimme sisäiseen käyttöön seurannan, jäljityksen ja arvioinnin LangSmithillä.
+Kehityksen aikana seurasin ja arvioin ajoja LangSmithillä.
 
 ### Tulokset <a name="overview-results"></a>
 
 Valmis avustaja:
 
-* vastaa luotettavasti asiakaspalvelun kysymyksiin
-* perustaa jokaisen vastauksen haettuun sisäiseen dokumentaatioon
-* torjuu kysymykset, joihin aineisto ei anna vastausta, turvallisella oletusviestillä
-* muistaa lyhyen keskusteluhistorian, mikä parantaa käyttökokemusta
-* estää hallusinaatiot tiukoilla säännöillä.
+* vastaa asiakaspalvelun kysymyksiin luotettavasti
+* perustaa jokaisen vastauksen haettuihin ohjeisiin
+* ohjaa kysymykset, joihin ohjeista ei löydy vastausta, asiakaspalvelun sähköpostiin
+* muistaa saman keskustelun aiemmat viestit
+* ei keksi vastauksia, koska kehote sallii vain dokumenteissa olevan tiedon.
 
 ### Jatkokehitys <a name="overview-growth"></a>
 
-Mahdollisia jatkokehityksen kohteita:
+Avustajaa voisi kehittää esimerkiksi näin:
 
-* useiden dokumenttityyppien käsittely (PDF:t, tuoteluettelot)
-* työkalut, kuten SQL-haut ajantasaiseen varastosaldoon, hintoihin tai kanta-asiakastietoihin
-* oikea chat-käyttöliittymä (frontend ja backend)
-* vastausten suoratoisto käyttökokemuksen parantamiseksi
-* automaattiset päivittäiset dokumenttien latausputket.
+* muitakin dokumenttityyppejä, kuten PDF:iä ja tuoteluetteloita
+* SQL-hakuja, joilla avustaja tarkistaa varastosaldon, hinnat tai kanta-asiakastiedot
+* oikea chat-käyttöliittymä
+* vastaus näkyviin sitä mukaa kuin se syntyy (streaming)
+* uusien dokumenttien automaattinen lataus päivittäin.
 
 ___
 
-# 01. Data <a name="data-overview"></a>
+# 01. Aineisto <a name="data-overview"></a>
 
-Aineistossa on **paljon kysymys–vastaus-pareja** ABC Groceryn asiakaspalvelun sisäisestä dokumentaatiosta.
+Aineistossa on **paljon kysymys–vastaus-pareja** ABC Groceryn asiakaspalvelun sisäisistä ohjeista.
 
-Jokainen pari noudattaa samaa rakennetta. Alla on viisi esimerkkiä:
+Kaikki parit ovat samassa muodossa. Alla on viisi esimerkkiä:
 
 ```md
 ### 0001
@@ -113,37 +113,35 @@ A: Yes. We carry a wide range of gluten-free products across bakery, frozen, sna
 
 ___
 
-# 02. Mikä RAG on <a name="rag-overview"></a>
+# 02. Miksi RAG <a name="rag-overview"></a>
 
-Suuret kielimallit (Large Language Models, LLM) ovat tehokkaita, mutta niillä on yksi keskeinen rajoite: **niiden tieto jäädytetään koulutushetkellä**, eivätkä ne pysty luotettavasti hakemaan ajantasaista, organisaatiokohtaista tai ohjeistukseen liittyvää tietoa.
+Suuret kielimallit (Large Language Models, LLM) osaavat paljon, mutta **niiden tieto on jäänyt koulutushetkeen**. Ne eivät tunne yrityksen omia ohjeita eivätkä tuoreita muutoksia.
 
-Yksinkertainen ratkaisu olisi **syöttää koko asiakaspalvelun dokumentti mallille jokaisen kysymyksen yhteydessä**, mutta sillä on isoja haittoja:
+Helpoin ratkaisu olisi **antaa mallille koko asiakaspalvelun ohjeistus jokaisen kysymyksen mukana**. Siinä on kuitenkin monta ongelmaa:
 
 * Se on hidasta.
-* Se on kallista, koska token-kustannukset kasvavat dokumentin pituuden mukana.
-* Se hukuttaa mallin epäolennaiseen tietoon.
-* Se lisää hallusinaatioiden riskiä huomattavasti.
-* Se ei skaalaudu, kun dokumentteja on satoja sivuja.
+* Se on kallista, koska hinta kasvaa tekstin pituuden mukana (token-kustannukset).
+* Malli hukkuu epäolennaiseen tietoon.
+* Keksittyjen vastausten riski kasvaa selvästi.
+* Ratkaisu ei toimi, kun ohjeita on satoja sivuja.
 
-**RAG ratkaisee nämä ongelmat.**
+**RAG välttää nämä ongelmat.** Se toimii näin:
 
-RAG toimii näin:
+1. Dokumentit muunnetaan vektoreiksi ja tallennetaan vektoritietokantaan.
+2. Kun käyttäjä kysyy, tietokannasta haetaan *vain osuvimmat kohdat*.
+3. Kielimalli saa vain nämä kohdat.
+4. Malli vastaa pelkästään tarkistetun sisäisen tiedon perusteella.
 
-1. Dokumentit upotetaan vektoritietokantaan.
-2. Kun käyttäjä kysyy, haetaan *vain olennaisimmat osat*.
-3. Tämä pieni ja rajattu konteksti annetaan kielimallille.
-4. Kielimalli tuottaa vastauksen, joka perustuu pelkästään tarkistettuun sisäiseen sisältöön.
-
-Näin vastaukset ovat **paikkansapitäviä, nopeita, edullisia ja hallittavia**.
+Näin vastaukset ovat **oikeita, nopeita, edullisia ja hallittavia**.
 
 ___
 
-# 03. RAG-järjestelmän ydin <a name="rag-core"></a>
+# 03. Perusversion rakentaminen <a name="rag-core"></a>
 
 <br>
-## API-avainten turvallinen käsittely <a name="rag-api"></a>
+## API-avaimet <a name="rag-api"></a>
 
-Lataamme API-avaimet **.env**-tiedostosta, jotta tunnuksia ei kirjoiteta suoraan skriptiin.
+Luen API-avaimet **.env**-tiedostosta, jotta ne eivät ole suoraan koodissa.
 
 ```python
 from dotenv import load_dotenv
@@ -155,7 +153,7 @@ load_dotenv()
 
 ## Dokumenttien lataus <a name="rag-docs"></a>
 
-Tuomme asiakaspalvelun markdown-tiedoston LangChainin `TextLoader`-luokalla.
+Luen asiakaspalvelun markdown-tiedoston LangChainin `TextLoader`-luokalla.
 
 ```python
 from langchain_community.document_loaders import TextLoader
@@ -167,13 +165,13 @@ text = docs[0].page_content
 ```
 
 <br>
-**Miksi tällä on väliä:** Dokumenttien lataajat muuntavat datan LangChainin yhtenäisiksi *Document*-olioiksi, joten myöhemmät vaiheet, kuten pilkkominen ja upotus, sujuvat ilman lisätyötä.
+**Miksi:** Lataaja muuttaa datan LangChainin *Document*-olioiksi, joten seuraavat vaiheet, kuten osiin jakaminen ja vektorointi, toimivat suoraan.
 
 ---
 
-## Dokumenttien pilkkominen <a name="rag-chunking"></a>
+## Dokumenttien jakaminen osiin <a name="rag-chunking"></a>
 
-Pilkomme markdownin kolmannen tason otsikoiden (`###`) kohdalta, koska jokainen otsikko aloittaa uuden kysymys–vastaus-parin.
+Jaan markdownin osiin kolmannen tason otsikoiden (`###`) kohdalta, koska jokainen otsikko aloittaa uuden kysymys–vastaus-parin.
 
 ```python
 from langchain_text_splitters import MarkdownHeaderTextSplitter
@@ -188,15 +186,15 @@ print(len(chunked_docs), "Q/A chunks")
 ```
 
 <br>
-**Miksi tällä on väliä:** Pilkkomisen ansiosta haku kohdistuu juuri siihen kysymys–vastaus-pariin, joka liittyy käyttäjän kysymykseen. Hyvä pilkkominen parantaa hakutarkkuutta huomattavasti.
+**Miksi:** Kun jokainen pari on oma osansa (chunk), haku löytää juuri sen parin, joka vastaa käyttäjän kysymykseen. Hyvä jako parantaa hakutulosta selvästi.
 
 ---
 
-## Upotukset ja vektorivarasto <a name="rag-embeddings"></a>
+## Vektorit ja vektoritietokanta <a name="rag-embeddings"></a>
 
-Upotukset (embedding) muuntavat tekstin **numeerisiksi vektoreiksi**, jotka kuvaavat merkitystä. Merkitykseltään samankaltaiset dokumentit päätyvät vektoriavaruudessa lähelle toisiaan.
+Vektorointi (embedding) muuttaa tekstin **numerovektoreiksi**, jotka kuvaavat sen merkitystä. Samaa tarkoittavat tekstit päätyvät vektoriavaruudessa lähelle toisiaan.
 
-Upotamme jokaisen kysymys–vastaus-osan ja tallennamme upotukset Chromaan:
+Muunnan jokaisen kysymys–vastaus-parin vektoriksi ja tallennan vektorit Chroma-tietokantaan:
 
 ```python
 from langchain_openai import OpenAIEmbeddings
@@ -213,7 +211,7 @@ vectorstore = Chroma.from_documents(
 ```
 
 <br>
-Kun varasto halutaan myöhemmin ladata uudelleen luomisen sijaan, käytetään tätä koodia:
+Myöhemmin tallennetun tietokannan voi ladata uudelleen luomatta sitä alusta:
 
 ```python
 vectorstore = Chroma(
@@ -224,9 +222,9 @@ vectorstore = Chroma(
 
 ---
 
-## Kielimallin asetukset <a name="rag-llm"></a>
+## Kielimalli <a name="rag-llm"></a>
 
-Luomme mallin, joka tuottaa lopullisen vastauksen:
+Valitsen mallin, joka muodostaa lopullisen vastauksen:
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -239,13 +237,13 @@ abc_assistant_llm = ChatOpenAI(model="gpt-5",
 ```
 
 <br>
-Lämpötila (temperature) 0 on välttämätön asiakaspalvelujärjestelmässä, jossa johdonmukaisuus ja tarkkuus ovat tärkeämpiä kuin luovuus.
+Lämpötila (temperature) on 0, koska asiakaspalvelussa vastausten pitää olla tarkkoja ja samanlaisia joka kerta. Luovuutta ei tarvita.
 
 ---
 
-## Kehotepohja <a name="rag-prompt"></a>
+## Kehote <a name="rag-prompt"></a>
 
-Kehote ohjeistaa mallia vastaamaan **vain** haetun kontekstin perusteella ja välttämään hallusinointia.
+Kehote (prompt) käskee mallia vastaamaan **vain** haettujen kohtien perusteella eikä keksimään mitään.
 
 ```python
 from langchain_core.prompts import ChatPromptTemplate
@@ -265,15 +263,15 @@ Answer:
 ```
 
 <br>
-**Miksi tällä on väliä:** Kehotepohjat (prompt template) ovat *ohjeet*, jotka määräävät kielimallin toiminnan. Niiden avulla avustaja pysyy turvallisena, aineistoon nojaavana ja johdonmukaisena.
+**Miksi:** Kehotepohja on mallin toimintaohje. Sen avulla avustaja pysyy asiassa ja vastaa johdonmukaisesti.
 
-Pidimme kehotteen tässä yksinkertaisena, mutta siinä on yksi tärkeä ohje: jos vastausta ei löydy kontekstista, mallin pitää sanoa, ettei sillä ole tätä tietoa, ja kehottaa asiakasta lähettämään sähköpostia osoitteeseen human@abc-grocery.com.
+Pidin kehotteen yksinkertaisena, mutta siinä on yksi tärkeä ohje: jos vastausta ei löydy haetuista kohdista, mallin pitää kertoa, ettei sillä ole tietoa, ja neuvoa asiakasta lähettämään sähköpostia osoitteeseen human@abc-grocery.com.
 
 ---
 
-## Hakukomponentti <a name="rag-retriever"></a>
+## Haku <a name="rag-retriever"></a>
 
-Määritämme, miten olennaiset osat valitaan vektoritietokannasta:
+Määritän, miten osuvat kohdat haetaan vektoritietokannasta:
 
 ```python
 retriever = vectorstore.as_retriever(
@@ -282,22 +280,22 @@ retriever = vectorstore.as_retriever(
 ```
 
 <br>
-Haku palauttaa *enintään* kuusi dokumenttia, mutta vain ne, joiden relevanssipistemäärä ylittää kynnyksen 0,25.
+Haku palauttaa *enintään* kuusi kohtaa, ja vain ne, joiden osuvuus ylittää rajan 0,25.
 <br>
-Näin konteksti pysyy rajattuna, eikä epäolennainen sisältö sekoita kielimallia.
+Näin malli saa vähän ja osuvaa tekstiä, eikä epäolennainen sisältö sekoita sitä.
 
 ---
 
-## Koko RAG-putki <a name="rag-pipeline"></a>
+## Koko ketju <a name="rag-pipeline"></a>
 
-Putki yhdistää järjestelmän keskeiset osat:
+Ketju kokoaa osat yhteen. Se:
 
-1. Ottaa vastaan käyttäjän kysymyksen.
-2. Hakee olennaiset osat vektoritietokannasta.
-3. Muotoilee ne.
-4. Lisää ne kehotepohjaan järjestelmäohjeiden ja käyttäjän kysymyksen kanssa.
-5. Välittää tiedot kielimallille.
-6. Palauttaa vastauksen.
+1. ottaa vastaan käyttäjän kysymyksen
+2. hakee osuvat kohdat vektoritietokannasta
+3. muotoilee ne
+4. lisää ne kehotteeseen ohjeiden ja kysymyksen kanssa
+5. lähettää kaiken kielimallille
+6. palauttaa vastauksen.
 
 ```python
 from langchain_core.runnables import RunnableLambda
@@ -316,13 +314,13 @@ rag_answer_chain = (
 )
 ```
 <br>
-Tämä on järjestelmän *aivot*: mekanismi, joka hakee, käsittelee ja vastaa alusta loppuun.
+Tämä ketju on järjestelmän ydin: se hakee, käsittelee ja vastaa.
 
 ___
 
-# 04. Avustajalle muisti <a name="rag-memory"></a>
+# 04. Keskustelumuisti <a name="rag-memory"></a>
 
-RAG-järjestelmän laajennetussa versiossa otimme käyttöön **keskustelumuistin**. Se mahdollistaa usean viestin keskustelun, ja vastaukset perustuvat silti tiukasti aineistoon.
+Laajemmassa versiossa lisäsin **keskustelumuistin**. Avustaja pystyy käymään usean viestin keskustelun, ja vastaukset perustuvat silti vain dokumentteihin.
 
 Muisti lisätään näin:
 
@@ -349,13 +347,13 @@ chain_with_history = RunnableWithMessageHistory(
 )
 ```
 
-Kun muisti lisätään, myös järjestelmäkehotteeseen lisätään paikka, johon keskusteluhistoria syötetään. Järjestelmäohjeissa on myös tärkeää kertoa, miten muistia käytetään: vain vastausten henkilökohtaistamiseen.
+Muistia varten kehotteeseen lisätään kohta, johon keskusteluhistoria tulee. Ohjeissa kerrotaan myös, mihin muistia saa käyttää: vain vastausten henkilökohtaistamiseen, ei tiedon lähteenä.
 
 ___
 
 # 05. Käyttö ja esimerkit <a name="rag-application"></a>
 
-Kysymys syötetään järjestelmään ja vastaus palautetaan tällä koodilla:
+Kysymys lähetetään järjestelmälle ja vastaus saadaan takaisin näin:
 
 ```python
 query = "What hours are you open on Easter Sunday?"
@@ -363,7 +361,7 @@ response = rag_answer_chain.invoke({"input": query})
 print(response)
 ```
 <br>
-Alla on kaksi esimerkkikysymystä, jotka syötimme järjestelmään, ja niiden vastaukset (alkuperäisellä kielellä):
+Alla on kaksi kysymystä, jotka esitin järjestelmälle, ja sen vastaukset (alkuperäisellä kielellä):
 <br><br>
 **Query:** What time can I come into the store today?  
 **Response:** Most locations are open 7am-10pm today.  If it's a holiday, hours may vary - please check the Store Locator for your specific store's hours  
@@ -371,25 +369,25 @@ Alla on kaksi esimerkkikysymystä, jotka syötimme järjestelmään, ja niiden v
 **Query:** What is a baby dolphin called?  
 **Response:** I don't have that information in the provided context. Please email human@abc-grocery.com and our team can help.  
 <br>
-Jälkimmäinen kysymys on tärkeä, koska se näyttää toivotun toiminnan, jonka kuvasimme järjestelmäohjeissa. Yrityksen omista dokumenteista ei löytynyt vastausta kysymykseen, joten malli ei keksinyt vastausta omasta muististaan vaan antoi oletusvastauksen.
+Jälkimmäinen esimerkki näyttää juuri sen, mitä halusin. Kysymykseen ei löytynyt vastausta yrityksen dokumenteista, joten malli ei vastannut oman tietonsa varassa vaan antoi kehotteessa määritellyn vakiovastauksen.
 
 ___
 
-# 06. Haetun kontekstin tarkastelu <a name="rag-inspection"></a>
+# 06. Mihin vastaus perustui <a name="rag-inspection"></a>
 
-Turvallisessa ja luotettavassa RAG-järjestelmässä on tärkeää pystyä **tarkastelemaan, mitä dokumentteja** vastauksen tuottamiseen käytettiin.
+Luotettavassa RAG-järjestelmässä pitää nähdä, **mihin dokumentteihin vastaus perustui**.
 
-Näin voimme varmistaa, että:
+Siitä näkee, että:
 
-* järjestelmä perustaa vastaukset oikeaan sisäiseen dokumentaatioon
-* haku ei palauttanut epäolennaisia tai heikkolaatuisia osia
-* malli ei hallusinoi sisältöä
-* haku toimii odotetusti
-* järjestelmän toiminta on selitettävissä ja auditoitavissa.
+* vastaus perustuu oikeisiin sisäisiin ohjeisiin
+* haku ei tuonut mukaan epäolennaisia kohtia
+* malli ei keksi sisältöä
+* haku toimii niin kuin pitää
+* järjestelmän toiminnan voi selittää ja tarkastaa jälkikäteen.
 
-Tätä varten toteutimme rinnakkaisen ketjun, joka palauttaa **sekä** lopullisen vastauksen että haetun raakakontekstin (dokumentit).
+Tätä varten tein rinnakkaisen ketjun, joka palauttaa **sekä** vastauksen että haetut kohdat sellaisenaan.
 
-Toiminnon koodi on alla:
+Koodi on alla:
 
 ```python
 from langchain_core.runnables import RunnableParallel
@@ -406,28 +404,28 @@ response = rag_with_context.invoke({"input": user_prompt})
 print(response["answer"].content)
 ```
 <br>
-*RunnableParallel* ajaa useita logiikan osia samanaikaisesti.
+*RunnableParallel* ajaa useita osia yhtä aikaa.
 
-Tässä **answer** ajaa koko RAG-putken, **context** ajaa hakukomponentin erikseen, jolloin palautetut osat saadaan talteen, ja **input** palauttaa käyttäjän alkuperäisen kysymyksen.
+Tässä **answer** ajaa koko RAG-ketjun, **context** ajaa pelkän haun, jolloin haetut kohdat jäävät talteen, ja **input** palauttaa käyttäjän alkuperäisen kysymyksen.
 
-Yksi **.invoke()**-kutsu palauttaa siis *sanakirjan* (dictionary), jossa on kaikki, mitä tarvitaan sen tarkasteluun, mihin kielimallin vastaus perustui.
+Yksi **.invoke()**-kutsu palauttaa siis *sanakirjan* (dictionary), josta näkee kaiken, mihin mallin vastaus perustui.
 
-Tarkastelimme haettuja dokumentteja *LangSmithissä* ja varmistimme, että vektorivarasto, hakukomponentti ja pilkkomistapa toimivat oikein.
+Tarkastelin haettuja kohtia *LangSmithissä* ja varmistin, että vektoritietokanta, haku ja osiin jako toimivat oikein.
 
-Tämä on tärkeää todellisissa RAG-järjestelmissä, joissa selitettävyys, auditoitavuus ja hakuongelmien selvittäminen ovat välttämättömiä.
+Tuotantokäytössä tämä on välttämätöntä, koska vastausten pitää olla selitettävissä ja hakuvirheet pitää pystyä jäljittämään.
 
 ___
 
 # 07. Jatkokehitys <a name="growth-next-steps"></a>
 
-Mahdollisia jatkokehityksen kohteita:
+Avustajaa voisi kehittää esimerkiksi näin:
 
-* useiden datatyyppien käsittely (PDF:t, tuoteluettelot)
-* SQL-työkalut reaaliaikaiseen myymälädataan, toimitusaikoihin tai kanta-asiakastietoihin
-* tuotantotason verkkokäyttöliittymä (React ja FastAPI)
-* automaattiset indeksointiputket, jotka tunnistavat uudet dokumentit
-* vastausten suoratoisto reaaliaikaiseen chat-käyttöön.
+* muitakin tiedostomuotoja, kuten PDF:iä ja tuoteluetteloita
+* SQL-työkalut, joilla avustaja näkee myymälöiden ajantasaiset tiedot, vapaat toimitusajat tai kanta-asiakastiedot
+* verkkokäyttöliittymä (React ja FastAPI)
+* uusien dokumenttien automaattinen tunnistus ja lisäys tietokantaan
+* vastaus näkyviin sitä mukaa kuin se syntyy.
 
-Projekti on vahva pohja skaalautuvalle yritystason asiakaspalveluavustajalle, joka perustuu RAG-menetelmään.
+Projekti on hyvä pohja isommalle asiakaspalveluavustajalle, joka toimii samalla RAG-menetelmällä.
 
 ___

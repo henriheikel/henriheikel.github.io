@@ -7,11 +7,11 @@ lang: en
 ref: rag-qa-bot
 ---
 
-In this project we build a real, production-style AI assistant for our grocery retail client, capable of answering customer help-desk questions using **Retrieval Augmented Generation (RAG)**.  
+In this project I build a real, production-style AI assistant for a grocery retail client, capable of answering customer help-desk questions using **Retrieval Augmented Generation (RAG)**.  
 
-We begin by building a core RAG system that loads internal documents, chunks them intelligently, embeds them into a vector database, retrieves relevant content, and generates grounded answers.  
+I begin by building a core RAG system that loads internal documents, chunks them intelligently, embeds them into a vector database, retrieves relevant content, and generates grounded answers.  
 
-We then extend the assistant by **adding conversational memory**, allowing the model to maintain a short-term personalised dialogue while still respecting strict grounding rules.
+I then extend the assistant by **adding conversational memory**, allowing the model to maintain a short-term personalised dialogue while still respecting strict grounding rules.
 
 # Table of Contents
 
@@ -42,13 +42,13 @@ ___
 
 ### Context <a name="overview-context"></a>
 
-Our client, a grocery retailers, operates a busy customer help-desk, answering queries around store hours, product availability, delivery services, loyalty cards, payments, and general store operations.
+The client, a grocery retailer, operates a busy customer help-desk, answering queries around store hours, product availability, delivery services, loyalty cards, payments, and general store operations.
 
 They need an **AI assistant** that can answer these questions accurately, consistently, and safely, using only approved internal information.
 
 ### Actions <a name="overview-actions"></a>
 
-We built a full end-to-end RAG system that:
+I built a full end-to-end RAG system that:
 
 * Loaded internal help-desk documentation  
 * Split it into meaningful chunks  
@@ -57,9 +57,9 @@ We built a full end-to-end RAG system that:
 * Retrieved only the most relevant content at query time  
 * Generated answers grounded strictly in this retrieved context  
 
-We also extended the project with **conversational memory**, enabling more natural multi-turn interactions while ensuring the assistant never hallucinates.
+I also extended the project with **conversational memory**, enabling more natural multi-turn interactions while ensuring the assistant never hallucinates.
 
-Internally, we also added monitoring, tracing, and evaluation using LangSmith during development.
+During development, I also added monitoring, tracing, and evaluation using LangSmith.
 
 ### Results <a name="overview-results"></a>
 
@@ -129,9 +129,9 @@ A naive solution would be to simply **feed the entire help-desk document into th
 
 With RAG:
 
-1. We embed the documents into a vector database.  
-2. When a user asks a question, we retrieve *only the most relevant chunks*.  
-3. We pass this small, focused context into the LLM.  
+1. The documents are embedded into a vector database.  
+2. When a user asks a question, *only the most relevant chunks* are retrieved.  
+3. This small, focused context is passed into the LLM.  
 4. The LLM generates a grounded answer based solely on verified internal content.
 
 This ensures answers are **factual, fast, cheap, and controllable**.
@@ -143,7 +143,7 @@ ___
 <br>
 ## Secure API Handling <a name="rag-api"></a>
 
-We load API keys from a **.env** file. This prevents credentials from being hard-coded directly in the script.
+I load API keys from a **.env** file. This prevents credentials from being hard-coded directly in the script.
 
 ```python
 from dotenv import load_dotenv
@@ -155,7 +155,7 @@ load_dotenv()
 
 ## Document Loading <a name="rag-docs"></a>
 
-We use LangChain’s `TextLoader` to import our help-desk markdown file.
+I use LangChain’s `TextLoader` to import the help-desk markdown file.
 
 ```python
 from langchain_community.document_loaders import TextLoader
@@ -173,7 +173,7 @@ text = docs[0].page_content
 
 ## Document Chunking <a name="rag-chunking"></a>
 
-We split the markdown by level-3 headers (`###`), where each header introduces a new Q&A pair.
+I split the markdown by level-3 headers (`###`), where each header introduces a new Q&A pair.
 
 ```python
 from langchain_text_splitters import MarkdownHeaderTextSplitter
@@ -196,7 +196,7 @@ print(len(chunked_docs), "Q/A chunks")
 
 Embeddings convert text into **numeric vectors** that represent meaning.  Documents with similar meaning end up closer together in vector space.
 
-We embed each Q&A chunk and store the embeddings in Chroma:
+I embed each Q&A chunk and store the embeddings in Chroma:
 
 ```python
 from langchain_openai import OpenAIEmbeddings
@@ -213,7 +213,7 @@ vectorstore = Chroma.from_documents(
 ```
 
 <br>
-To load later, instead of re-creating from scratch, we can use this code:
+To load it later, instead of re-creating it from scratch, I use this code:
 
 ```python
 vectorstore = Chroma(
@@ -226,7 +226,7 @@ vectorstore = Chroma(
 
 ## LLM Setup <a name="rag-llm"></a>
 
-We instantiate the model that will generate the final answer:
+I instantiate the model that will generate the final answer:
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -267,13 +267,13 @@ Answer:
 <br>
 **Why this matters:**  Prompt templates are the *instructions* that govern how the LLM behaves.  They ensure the assistant is safe, grounded, and consistent.
 
-We have kept this simple here, but have included one important instruction for the LLM: that if the answer is not in the context, to say that it doesn't have this information and to encourage the customer to email human@abc-grocery.com
+I kept this simple here, but included one important instruction for the LLM: that if the answer is not in the context, to say that it doesn't have this information and to encourage the customer to email human@abc-grocery.com
 
 ---
 
 ## Retriever Setup <a name="rag-retriever"></a>
 
-We configure how relevant chunks are selected from the vector database:
+I configure how relevant chunks are selected from the vector database:
 
 ```python
 retriever = vectorstore.as_retriever(
@@ -282,7 +282,7 @@ retriever = vectorstore.as_retriever(
 ```
 
 <br>
-We have set this retrieval up in a way where it will retrieve *up to* 6 documents, but only if they meet the specified relevance score threshold of 0.25. 
+I set this retrieval up so that it will retrieve *up to* 6 documents, but only if they meet the specified relevance score threshold of 0.25. 
 <br>
 This keeps the context focused and prevents irrelevant content from confusing the LLM.
 
@@ -290,7 +290,7 @@ This keeps the context focused and prevents irrelevant content from confusing th
 
 ## Full RAG Pipeline <a name="rag-pipeline"></a>
 
-This pipeline connects all of the key components of our system, namely:
+This pipeline connects all of the key components of the system, namely:
 
 1. Take in the user query  
 2. Retrieve in relevant chunks from the vector database  
@@ -322,7 +322,7 @@ ___
 
 # 04. Enhancing the Assistant With Memory <a name="rag-memory"></a>
 
-In the enhanced version of the RAG system, we introduced **conversational memory**, allowing multi-turn dialogue while still obeying strict grounding rules.
+In the enhanced version of the RAG system, I introduced **conversational memory**, allowing multi-turn dialogue while still obeying strict grounding rules.
 
 Memory is added through:
 
@@ -349,13 +349,13 @@ chain_with_history = RunnableWithMessageHistory(
 )
 ```
 
-When adding memory, we also update the system prompt to include a placeholder place for it to be injected.  It is also important to include information in the system instructions about how to make use of this memory, i.e. to only use it for personalisation
+When adding memory, I also update the system prompt to include a placeholder place for it to be injected.  It is also important to include information in the system instructions about how to make use of this memory, i.e. to only use it for personalisation
 
 ___
 
 # 05. Application & Examples <a name="rag-application"></a>
 
-To pass a query into the system, and have a result returned, we use the following code:
+To pass a query into the system, and have a result returned, I use the following code:
 
 ```python
 query = "What hours are you open on Easter Sunday?"
@@ -363,7 +363,7 @@ response = rag_answer_chain.invoke({"input": query})
 print(response)
 ```
 <br>
-As an illustration, here are two example queries we passed into the system, along with the resulting response:
+As an illustration, here are two example queries I passed into the system, along with the resulting response:
 <br><br>
 **Query:** What time can I come into the store today?  
 **Response:** Most locations are open 7am-10pm today.  If it's a holiday, hours may vary - please check the Store Locator for your specific store's hours  
@@ -371,7 +371,7 @@ As an illustration, here are two example queries we passed into the system, alon
 **Query:** What is a baby dolphin called?  
 **Response:** I don't have that information in the provided context. Please email human@abc-grocery.com and our team can help.  
 <br>
-The latter question is important and shows a behaviour that we want, and that we described in the system instructions.  This was a question that was not answerable using the business-specific context documents, and thus it did not create an answer from it's own memory, it provided the default response.
+The latter question is important and shows a behaviour that I wanted, and that I described in the system instructions.  This was a question that was not answerable using the business-specific context documents, and thus it did not create an answer from it's own memory, it provided the default response.
 
 ___
 
@@ -379,7 +379,7 @@ ___
 
 One of the most important aspects of building safe and reliable RAG systems is the ability to **inspect exactly which documents were used** to produce an answer.  
 
-This helps us confirm that:
+This helps confirm that:
 
 * The system is grounding answers in the correct internal documentation  
 * No irrelevant or low-quality chunks were retrieved  
@@ -387,7 +387,7 @@ This helps us confirm that:
 * Retrieval performance is behaving as expected  
 * The system is explainable and auditable  
 
-To enable this, we implemented a clever parallel chain that returns **both** the final answer, and the raw retrieved context (the documents)  
+To enable this, I implemented a parallel chain that returns **both** the final answer, and the raw retrieved context (the documents)  
 
 The code that enables this behaviour is below:
 
@@ -406,13 +406,13 @@ response = rag_with_context.invoke({"input": user_prompt})
 print(response["answer"].content)
 ```
 <br>
-By calling *RunnableParallel* we are able to run multiple pieces of logic at once.  
+By calling *RunnableParallel* I am able to run multiple pieces of logic at once.  
 
-In this case, **answer** runs the full RAG pipeline, **context** runs the retriever on it's own (allowing us to capture the returned chunks), and **input** returns the original user query.  When we invoke this, we are returned a *dictionary* containing everything we need to inspect what drove the LLM's answer.
+In this case, **answer** runs the full RAG pipeline, **context** runs the retriever on it's own (capturing the returned chunks), and **input** returns the original user query.  When this is invoked, it returns a *dictionary* containing everything needed to inspect what drove the LLM's answer.
 
-This means a single **.invoke()** call returns a *dictionary* containing everything we need:
+This means a single **.invoke()** call returns a *dictionary* containing everything needed:
 
-We inspected these retrieved documents in *LangSmith* allowing us to verify that our vector store, retriever, and chunking strategy were behaving correctly.
+I inspected these retrieved documents in *LangSmith*, which allowed me to verify that the vector store, retriever, and chunking strategy were behaving correctly.
 
 This approach is extremely important in real-world RAG systems where explainability, auditability, and debugging retrieval issues are essential.
 

@@ -1,41 +1,41 @@
 ---
 layout: post
-title: Tekoälyn SQL-agentti pilvessä toimivaan tietokantaan
+title: SQL-agentti, joka vastaa kysymyksiin pilvitietokannasta
 image: "/posts/gen-ai-sql-agent-title-img.png"
 tags: [GenAI, SQL, Agents, Python, LangChain, PostgreSQL]
 lang: fi
 ref: sql-agent-bot
 ---
 
-Tässä projektissa rakennamme päivittäistavarakauppaa edustavalle asiakkaallemme käytännöllisen **tekoälyn SQL-agentin** (SQL AI Agent), joka muuntaa luonnollisella kielellä esitetyt kysymykset tarkoiksi PostgreSQL-kyselyiksi asiakkaan tietokantaan.
+Rakensin tässä projektissa päivittäistavarakaupalle **SQL-agentin**. Se ottaa vastaan tavallisella kielellä kirjoitetun kysymyksen, kirjoittaa siitä PostgreSQL-kyselyn ja ajaa sen yrityksen tietokannassa.
 
-Agentti tulkitsee käyttäjän tarkoituksen, suunnittelee, miten kysymykseen vastataan SQL:llä, kirjoittaa sopivan kyselyn, ajaa sen tietokannassa ja palauttaa selkeän vastauksen luonnollisella kielellä.
+Agentti selvittää ensin, mitä käyttäjä haluaa tietää. Sitten se suunnittelee, miten vastaus saadaan SQL:llä, kirjoittaa ja ajaa kyselyn ja kertoo tuloksen selkeällä kielellä.
 
-Tämä onnistuu yhdistämällä:
+Agentti koostuu viidestä osasta:
 
-* turvallinen tietokantayhteys
-* tarkasti rajattu tietokantakääre (database wrapper)
-* SQL:ää varten laadittu järjestelmäkehote
-* joukko SQL:ää ymmärtäviä työkaluja
-* moderni kielimalli, joka on määritetty agentiksi.
+* suojattu tietokantayhteys
+* tietokantakääre (database wrapper), joka näyttää agentille vain tarvittavat taulut
+* SQL-työtä varten kirjoitettu järjestelmäkehote
+* työkalut, joilla agentti tutkii tietokantaa ja ajaa kyselyjä
+* kielimalli, joka toimii agenttina.
 
 # Sisällys
 
-- [00. Projektin yleiskuva](#overview-main)
+- [00. Projekti lyhyesti](#overview-main)
     - [Tausta](#overview-context)
-    - [Toimenpiteet](#overview-actions)
+    - [Mitä tein](#overview-actions)
     - [Tulokset](#overview-results)
     - [Jatkokehitys](#overview-growth)
-- [01. Data](#data-overview)
+- [01. Aineisto](#data-overview)
 - [02. Mikä SQL-agentti on](#agent-overview)
 - [03. Tietokantayhteys](#db-setup)
     - [Ympäristömuuttujat](#db-env)
-    - [Postgresin yhteysmerkkijono](#db-uri)
-    - [Moottori ja yhteyden tarkistus](#db-engine)
+    - [Yhteysosoite](#db-uri)
+    - [Yhteyden luonti ja testaus](#db-engine)
     - [SQLDatabase-kääre](#db-sqldatabase)
-- [04. SQL-agentin rakentaminen](#agent-build)
-    - [Kielimallin asetukset](#agent-llm)
-    - [SQL-työkalupakki ja työkalut](#agent-toolkit)
+- [04. Agentin rakentaminen](#agent-build)
+    - [Kielimalli](#agent-llm)
+    - [SQL-työkalut](#agent-toolkit)
     - [Järjestelmäkehote](#agent-prompt)
     - [Agentin luominen](#agent-create)
 - [05. Käyttö ja esimerkit](#agent-application)
@@ -43,75 +43,75 @@ Tämä onnistuu yhdistämällä:
 
 ___
 
-# 00. Projektin yleiskuva <a name="overview-main"></a>
+# 00. Projekti lyhyesti <a name="overview-main"></a>
 
 ### Tausta <a name="overview-context"></a>
 
-ABC Groceryllä on kattava asiakas- ja ostotapahtumadata PostgreSQL-tietokannassa. Data science- ja analytiikkatiimit kysyvät usein esimerkiksi:
+ABC Groceryn asiakas- ja ostotiedot ovat PostgreSQL-tietokannassa. Yrityksen analyytikot kysyvät niistä usein esimerkiksi:
 
 * *Ketkä asiakkaat asuvat keskimäärin kauimpana myymälästä?*
-* *Mikä on ostotapahtuman keskiarvo tietyllä jaksolla?*
-* *Miten ostokäyttäytyminen eroaa sukupuolen tai luottopisteiden mukaan?*
+* *Paljonko asiakas ostaa keskimäärin yhdellä käynnillä tiettynä aikana?*
+* *Miten ostaminen eroaa sukupuolen tai luottoluokituksen mukaan?*
 
-Tällaisiin kysymyksiin vastaaminen vaatii yleensä SQL-kyselyjen kirjoittamista käsin, mikä hidastaa sidosryhmiä, joilla ei ole teknistä osaamista.
+Vastaus vaatii yleensä käsin kirjoitetun SQL-kyselyn, ja ne, jotka eivät osaa SQL:ää, joutuvat odottamaan, että joku muu kirjoittaa sen.
 
-Projektin tavoite on rakentaa **tekoälyn SQL-agentti**, joka ottaa vastaan tavallisella englannilla esitetyn kysymyksen ja:
+Tavoitteena oli **SQL-agentti**, joka ottaa vastaan tavallisella englannilla kirjoitetun kysymyksen ja:
 
 1. ymmärtää, mitä kysytään
 2. suunnittelee kyselyn hyvien SQL-käytäntöjen mukaan
 3. ajaa sen turvallisesti tietokannassa
-4. palauttaa tiiviin yhteenvedon luonnollisella kielellä.
+4. kertoo tuloksen lyhyesti tavallisella kielellä.
 
-### Toimenpiteet <a name="overview-actions"></a>
+### Mitä tein <a name="overview-actions"></a>
 
-Rakensimme kokonaisen SQL-agentin, joka:
+Rakensin SQL-agentin alusta loppuun. Se:
 
-* muodostaa turvallisen yhteyden DSI:n PostgreSQL-tietokantaan
-* näyttää agentille vain tarvittavan skeeman ja taulut
-* käyttää modernia kielimallia (gpt-4.1), jolla on oma SQL-järjestelmäkehote
-* tarkastelee skeemoja ja ajaa kyselyjä LangChainin SQL-työkaluilla
-* palauttaa sekä SQL-tulokset että ihmisen luettavan selityksen.
+* ottaa suojatun yhteyden DSI:n PostgreSQL-tietokantaan
+* näkee vain tarvittavan skeeman ja taulut
+* käyttää kielimallia gpt-4.1, jolle kirjoitin oman SQL-kehotteen
+* tutkii skeemoja ja ajaa kyselyjä LangChainin SQL-työkaluilla
+* palauttaa sekä kyselyn tuloksen että selityksen tavallisella kielellä.
 
-Jäljitimme ja tarkastelimme ajoja myös LangSmithissä ja varmistimme, että kyselyt olivat oikeita, tehokkaita ja suunnittelusääntöjemme mukaisia.
+Seurasin ajoja LangSmithissä ja tarkistin, että kyselyt olivat oikein, tehokkaita ja tekemieni sääntöjen mukaisia.
 
 ### Tulokset <a name="overview-results"></a>
 
-Valmis SQL-agentti:
+Valmis agentti:
 
-* vastasi oikein luonnollisen kielen kysymyksiin, jotka koskivat molempia tauluja
-* hoiti ryhmittelyt, aggregoinnit ja liitokset itse
-* noudatti rajoituksia, kuten sallittua aikaväliä ja aggregointisääntöjä
-* noudatti hyviä käytäntöjä, esimerkiksi aggregoi ostotapahtumatason oikein.
+* vastasi oikein kysymyksiin, jotka vaativat molempia tauluja
+* teki ryhmittelyt, summaukset ja taulujen yhdistämiset itse
+* pysyi annetulla aikavälillä ja noudatti summaussääntöjä
+* laski esimerkiksi ostokerran arvon oikein, vaikka yhdellä ostokerralla on taulussa monta riviä.
 
-Lyhyesti: SQL-tietokannan päällä on nyt kielimallin varassa toimiva **itsepalveluanalytiikan kerros**, joka pysyy turvallisena ja hallittuna huolellisen kehotteen ja työkalujen ansiosta.
+Tietokannan päälle syntyi siis **itsepalveluanalytiikkaa**: kuka tahansa voi kysyä datasta kielimallin avulla, ja kehote ja työkalut pitävät agentin turvallisissa rajoissa.
 
 ### Jatkokehitys <a name="overview-growth"></a>
 
-Mahdollisia jatkokehityksen kohteita:
+Agenttia voisi kehittää esimerkiksi näin:
 
-* lisää tauluja (esimerkiksi tuotteiden metatiedot, kampanjadata)
-* kevyt käyttöliittymä, jossa käyttäjät ilman teknistä osaamista voivat keskustella agentin kanssa
-* kyselyjen ja vastausten lokitus auditointia ja oppimista varten
-* arviointiympäristö, joka tarkistaa kyselyjen oikeellisuuden automaattisesti
-* tarkentavat kysymykset, kun kysymys on monitulkintainen.
+* lisää tauluja, kuten tuotetiedot ja kampanjadata
+* kevyt käyttöliittymä, jossa käyttäjä voi keskustella agentin kanssa ilman SQL-osaamista
+* kyselyjen ja vastausten tallennus tarkastusta ja oppimista varten
+* automaattiset testit, jotka tarkistavat kyselyjen oikeellisuuden
+* tarkentava kysymys käyttäjälle, kun kysymyksen voi ymmärtää monella tavalla.
 
 ___
 
-# 01. Data <a name="data-overview"></a>
+# 01. Aineisto <a name="data-overview"></a>
 
-Tässä projektissa SQL-agentti käyttää kahta *grocery_db*-skeeman päätaulua:
+Agentti käyttää kahta taulua *grocery_db*-skeemasta:
 
 1. **grocery_db.customer_details**: yksi rivi asiakasta kohden
-2. **grocery_db.transactions**: yksi rivi jokaista asiakkaan, ostotapahtuman ja tuoteryhmän yhdistelmää kohden
+2. **grocery_db.transactions**: yksi rivi kutakin asiakkaan, ostokerran ja tuoteryhmän yhdistelmää kohden
 
 ## grocery_db.customer_details
 
-Taulussa on asiakastason tiedot:
+Taulussa on asiakkaiden tiedot:
 
-* *customer_id*: asiakkaan yksilöivä tunniste
+* *customer_id*: asiakkaan tunniste
 * *distance_from_store*: etäisyys myymälästä maileina
 * *gender*: M, F tai NULL
-* *credit_score*: desimaaliluku välillä 0,00–1,00
+* *credit_score*: luottoluokitus väliltä 0,00–1,00
 
 Esimerkkirivejä:
 
@@ -126,19 +126,19 @@ Esimerkkirivejä:
 <br>
 ## grocery_db.transactions
 
-Taulun tarkkuustaso on *customer_id, transaction_id, product_area_id*, mikä tarkoittaa, että:
+Taulussa on rivi jokaista asiakkaan, ostokerran ja tuoteryhmän yhdistelmää kohden (*customer_id, transaction_id, product_area_id*). Siksi:
 
-* yhdellä ostotapahtumalla voi olla useita rivejä (yksi tuoteryhmää kohden)
-* aggregoinnit on tehtävä huolellisesti, ettei mitään lasketa kahteen kertaan.
+* yhdellä ostokerralla voi olla useita rivejä, yksi kutakin tuoteryhmää kohden
+* summat on laskettava huolella, ettei mitään lasketa kahteen kertaan.
 
 Tärkeimmät sarakkeet:
 
-* *customer_id*: linkki asiakkaaseen
-* *transaction_date*: ostotapahtuman päivämäärä
-* *transaction_id*: ostotapahtuman yksilöivä tunniste
-* *product_area_id*: tuoteryhmä, johon ostos kuuluu (1–5)
-* *num_items*: tuotteiden määrä kyseisessä tuoteryhmässä
-* *sales_cost*: tuotteiden arvo
+* *customer_id*: asiakas
+* *transaction_date*: ostopäivä
+* *transaction_id*: ostokerran tunniste
+* *product_area_id*: tuoteryhmä (1–5)
+* *num_items*: tuotteiden määrä tuoteryhmässä
+* *sales_cost*: tuotteiden yhteishinta
 
 Esimerkkirivejä:
 
@@ -150,23 +150,23 @@ Esimerkkirivejä:
 | 556 | 2020-06-16 | 436326836359 | 4 | 10 | 38.35 |
 | 782 | 2020-06-09 | 436259895006 | 3 | 1 | 4.06 |
 
-Taulut liitetään toisiinsa *customer_id*-sarakkeella, ja ostotapahtumataulu kattaa jakson 1.4.–30.9.2020.
+Taulut yhdistetään *customer_id*-sarakkeella. Ostotiedot kattavat ajan 1.4.–30.9.2020.
 
 ___
 
 # 02. Mikä SQL-agentti on <a name="agent-overview"></a>
 
-Sen sijaan, että pyytäisimme kielimallia vain *kirjoittamaan SQL:ää*, rakennamme kokonaisen **SQL-agentin**. Ero on siinä, että pelkkä *SQL-kirjoittaja* tuottaa vain kyselyn eikä pääse tietokantaan, joten se ei voi tarkastella skeemoja tai dataa. SQL-agentti sen sijaan voi lukea skeeman, katsoa esimerkkirivejä, valita työkaluja kyselyjen ajamiseen, korjata kurssia työkalujen tulosten perusteella ja tietysti palauttaa lopullisen vastauksen.
+En pyytänyt kielimallia vain *kirjoittamaan SQL:ää*, vaan rakensin **SQL-agentin**. Pelkkä kyselyn kirjoittaja ei pääse tietokantaan, joten se ei näe tauluja eikä dataa. Agentti taas voi lukea skeeman, katsoa esimerkkirivejä, ajaa kyselyjä työkaluillaan, korjata kyselyä tulosten perusteella ja antaa lopuksi vastauksen.
 
 Tässä projektissa agentti:
 
-1. vastaanottaa kysymyksen luonnollisella kielellä
-2. selvittää skeeman ja datan LangChainin SQL-työkalupakin työkaluilla
-3. muodostaa kyselyn, joka noudattaa suunnittelusääntöjämme
+1. saa kysymyksen tavallisella kielellä
+2. tutkii skeemaa ja dataa LangChainin SQL-työkaluilla
+3. kirjoittaa kyselyn, joka noudattaa antamiani sääntöjä
 4. ajaa sen tietokannassa
-5. tiivistää tulokset käyttäjälle selkeästi luonnollisella kielellä.
+5. kertoo tuloksen käyttäjälle selkeästi.
 
-Näin agentti on sekä **kyvykäs** että **rajattu**, ja juuri sitä tavoittelemme.
+Agentti osaa siis paljon, mutta toimii **tarkasti rajatussa tilassa**, ja juuri sitä halusin.
 
 ___
 
@@ -174,7 +174,7 @@ ___
 
 ## Ympäristömuuttujat <a name="db-env"></a>
 
-Aloitamme lataamalla tietokannan ja API:n tunnukset *.env*-tiedostosta:
+Luen ensin tietokannan ja API:n tunnukset *.env*-tiedostosta:
 
 ```python
 import os
@@ -184,9 +184,9 @@ load_dotenv()
 
 ---
 
-## Postgresin yhteysmerkkijono <a name="db-uri"></a>
+## Yhteysosoite <a name="db-uri"></a>
 
-Muodostamme PostgreSQL-yhteysmerkkijonon .env-tiedoston ympäristömuuttujista.
+Kokoan PostgreSQL-yhteysosoitteen .env-tiedoston muuttujista.
 
 ```python
 POSTGRES_URI = (f"postgresql+psycopg2://{os.getenv('POSTGRES_USER')}:{os.getenv('POSTGRES_PASSWORD')}"
@@ -195,9 +195,9 @@ POSTGRES_URI = (f"postgresql+psycopg2://{os.getenv('POSTGRES_USER')}:{os.getenv(
 
 ---
 
-## Moottori ja yhteyden tarkistus <a name="db-engine"></a>
+## Yhteyden luonti ja testaus <a name="db-engine"></a>
 
-Seuraavaksi luomme SQLAlchemy-moottorin (engine) ja tarkistamme yhteyden nopeasti:
+Luon SQLAlchemyllä yhteyden (engine) ja testaan sen nopeasti:
 
 ```python
 # create the database engine
@@ -215,15 +215,15 @@ with engine.connect() as conn:
 
 Tärkeimmät valinnat:
 
-* Pool_pre_ping = True: tarkistaa yhteydet ennen käyttöä
-* Statement_timeout = 15000: estää pitkiä kyselyjä jäämästä jumiin
-* *select 1* -tarkistus varmistaa, että tunnukset ja verkkoyhteys toimivat.
+* Pool_pre_ping = True: yhteys tarkistetaan ennen käyttöä
+* Statement_timeout = 15000: liian pitkä kysely katkaistaan 15 sekunnin jälkeen
+* *select 1* varmistaa, että tunnukset ja verkkoyhteys toimivat.
 
 ---
 
 ## SQLDatabase-kääre <a name="db-sqldatabase"></a>
 
-Sitten käärimme moottorin LangChainin *SQLDatabase*-apuluokkaan ja rajaamme agentin vain haluamiimme tauluihin:
+Seuraavaksi kääräisen yhteyden LangChainin *SQLDatabase*-luokkaan ja rajaan agentin näkemään vain haluamani taulut:
 
 ```python
 from langchain_community.utilities import SQLDatabase
@@ -236,21 +236,21 @@ db = SQLDatabase(engine=engine,
 print("Usable tables:", db.get_usable_table_names())
 ```
 
-Tärkeät kohdat:
+Tärkeimmät asetukset:
 
-* schema: asetettu nimenomaisesti arvoon *grocery_db*
-* include_tables: rajaa pääsyn vain tauluihin *customer_details* ja *transactions*
-* sample_rows_in_table_info = 5: antaa agentille pienen otoksen todellista dataa.
+* schema: skeemaksi asetetaan *grocery_db*
+* include_tables: agentti näkee vain taulut *customer_details* ja *transactions*
+* sample_rows_in_table_info = 5: agentti näkee viisi esimerkkiriviä kustakin taulusta.
 
-Näin agentilla on tarpeeksi kontekstia päätellä sarakkeiden tyypit ja arvot, ja rajaus pysyy tiukkana ja turvallisena.
+Näin agentti tietää tarpeeksi sarakkeista ja niiden arvoista, mutta ei pääse mihinkään muuhun.
 
 ___
 
-# 04. SQL-agentin rakentaminen <a name="agent-build"></a>
+# 04. Agentin rakentaminen <a name="agent-build"></a>
 
-## Kielimallin asetukset <a name="agent-llm"></a>
+## Kielimalli <a name="agent-llm"></a>
 
-Määritämme SQL-agentille oman kielimallin:
+Valitsen agentille kielimallin:
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -259,13 +259,13 @@ sql_agent = ChatOpenAI(model="gpt-4.1",
                        temperature=0)
 ```
 <br>
-Käytämme mallia *gpt-4.1* lämpötilalla 0. Asetus painottaa deterministisyyttä ja johdonmukaisuutta ja vähentää luovuutta, mikä sopii SQL:ään parhaiten.
+Käytän mallia *gpt-4.1* lämpötilalla 0. Silloin malli vastaa samaan kysymykseen aina samalla tavalla eikä keksi luovia ratkaisuja, mikä on SQL:ssä hyvä asia.
 
 ---
 
-## SQL-työkalupakki ja työkalut <a name="agent-toolkit"></a>
+## SQL-työkalut <a name="agent-toolkit"></a>
 
-Seuraavaksi luomme työkalupakin (toolkit), joka antaa agentille SQL-kohtaiset kyvyt:
+Annan agentille SQL-työkalupakin (toolkit):
 
 ```python
 from langchain_community.agent_toolkits import SQLDatabaseToolkit
@@ -274,17 +274,17 @@ toolkit = SQLDatabaseToolkit(db=db, llm=sql_agent)
 tools = toolkit.get_tools()
 ```
 <br>
-Työkaluilla agentti voi tarkistaa, mitä tauluja on olemassa, katsoa taulujen tiedot ja esimerkkirivit, muodostaa ja ajaa SQL-kyselyjä sekä tarkentaa tai korjata kyselyjä palautteen perusteella.
+Työkaluilla agentti näkee, mitä tauluja on, katsoo niiden rakenteen ja esimerkkirivit, kirjoittaa ja ajaa kyselyjä ja korjaa niitä tulosten perusteella.
 
-Agentti ei arvaa SQL:ää tyhjästä, vaan *työskentelee* tietokannan kanssa.
+Agentin ei siis tarvitse arvata, vaan se tutkii tietokantaa itse.
 
 ---
 
 ## Järjestelmäkehote <a name="agent-prompt"></a>
 
-Järjestelmäkehote on ratkaiseva. Se määrittää agentin roolin, rajauksen ja suojaukset.
+Järjestelmäkehote on agentin tärkein osa. Se kertoo agentin roolin, mitä se saa tehdä ja mitä ei.
 
-Luemme sen erillisestä tekstitiedostosta:
+Luen kehotteen erillisestä tekstitiedostosta:
 
 ```python
 # bring in the system instructions
@@ -292,7 +292,7 @@ with open("sql-agent-system-prompt.txt", "r", encoding="utf-8") as f:
     system_text = f.read()
 ```
 <br>
-Tiedoston *sql-agent-system-prompt.txt* sisältö on alla:
+Tiedoston *sql-agent-system-prompt.txt* sisältö:
 
 ```text
 ROLE:
@@ -472,19 +472,19 @@ Response C:
 Kehote antaa agentille:
 
 * selkeän roolin
-* tiukat rajaus- ja turvallisuussäännöt
-* taulujen kuvaukset ja niiden väliset suhteet
-* aikarajaukset
-* kyselyjen suunnittelusäännöt
+* tiukat rajat ja turvallisuussäännöt
+* taulujen kuvaukset ja tiedon, miten ne yhdistetään
+* käytettävissä olevan aikavälin
+* säännöt kyselyjen kirjoittamiseen
 * muutaman ratkaistun esimerkin.
 
-Kaikki nämä lisäävät selvästi todennäköisyyttä, että kyselyt ovat oikeita ja tuotantotasoisia.
+Näiden avulla agentti kirjoittaa paljon todennäköisemmin oikeita ja käyttökelpoisia kyselyjä.
 
 ---
 
 ## Agentin luominen <a name="agent-create"></a>
 
-Lopuksi luomme itse agentin:
+Lopuksi luon agentin:
 
 ```python
 from langchain.agents import create_agent
@@ -500,7 +500,7 @@ Agentilla on nyt:
 * SQL-työkalut (*tools*)
 * järjestelmäkehote (*system_text*).
 
-Kun agentti saa käyttäjän kysymyksen, se suunnittelee, kutsuu työkaluja ja päättelee vaihe vaiheelta kohti lopullista vastausta.
+Kun agentti saa kysymyksen, se suunnittelee, käyttää työkaluja ja etenee vaihe vaiheelta kohti vastausta.
 
 ___
 
@@ -518,43 +518,43 @@ result = agent.invoke({"messages": [HumanMessage(content=user_query)]})
 print(result["messages"][-1].content)
 ```
 
-Alla on kaksi esimerkkikysymystä:
+Kaksi esimerkkiä:
 
 1. **Kysymys:** *On average, which gender lives furthest from the store?* (Kumpi sukupuoli asuu keskimäärin kauempana myymälästä?)
 
 Agentti:
 
-* tunnisti, että kysymys koskee asiakastason dataa
+* tunnisti, että kysymys koskee asiakastietoja
 * käytti *customer_details*-taulua
 * laski keskimääräisen etäisyyden sukupuolittain
-* palautti sekä SQL:n että selkeän selityksen.
+* palautti kyselyn ja selityksen.
 
-Tarkistimme tuloksen käsin SQL-tietokannasta ja varmistimme, että kysely oli oikea.
+Tarkistin tuloksen ajamalla kyselyn itse tietokannassa.
 
-2. **Kysymys:** *What is the average transaction value in September 2020 for male customers who have a credit score above 0.5?* (Mikä oli syyskuussa 2020 ostotapahtuman keskiarvo miesasiakkailla, joiden luottopisteet ovat yli 0,5?)
+2. **Kysymys:** *What is the average transaction value in September 2020 for male customers who have a credit score above 0.5?* (Paljonko miesasiakkaat, joiden luottoluokitus on yli 0,5, ostivat syyskuussa 2020 keskimäärin yhdellä ostokerralla?)
 
-Tämä vaati molempia tauluja ja huolellisempaa logiikkaa. Agentti:
+Tämä vaati molempia tauluja ja tarkempaa logiikkaa. Agentti:
 
-* suodatti asiakkaat sukupuolen ja luottopisteiden mukaan
-* liitti mukaan *transactions*-taulun
-* aggregoi myynnin oikein ostotapahtumatasolla (summasi ensin *transaction_id*:n mukaan)
-* laski sitten näiden ostotapahtumien keskiarvon asiakasta kohden.
+* rajasi asiakkaat sukupuolen ja luottoluokituksen mukaan
+* yhdisti mukaan *transactions*-taulun
+* laski ensin kunkin ostokerran summan (*transaction_id*:n mukaan)
+* laski sitten ostokertojen keskiarvon asiakasta kohden.
 
-Tarkistimme jälleen SQL:n ja tulokset ristiin ja tarkastelimme ajoa LangSmithissä varmistaaksemme, että agentti toimi halutulla tavalla.
+Tarkistin tämänkin kyselyn ja tuloksen itse ja katsoin ajon LangSmithissä. Agentti eteni niin kuin halusin.
 
-Esimerkit osoittavat, että agentti ei vain kirjoita uskottavan näköistä SQL:ää, vaan **päättelee oikein tarkkuustasosta, liitoksista ja aggregoinneista** järjestelmäkehotteen ja työkalujen ohjaamana.
+Esimerkit näyttävät, että agentti ei vain kirjoita uskottavan näköistä SQL:ää. Se **ymmärtää, millä tasolla data on, miten taulut yhdistetään ja miten summat lasketaan**, koska kehote ja työkalut ohjaavat sitä.
 
 ___
 
 # 06. Jatkokehitys <a name="growth-next-steps"></a>
 
-Mahdollisia jatkokehityksen kohteita:
+Agenttia voisi kehittää esimerkiksi näin:
 
-* lisää tauluja ja suhteita tietomallin kasvaessa
-* kevyt verkkokäyttöliittymä, jossa liiketoiminnan käyttäjät voivat kysyä ilman SQL:ää
-* kyselyjen ja vastausten lokitus auditointia, koulutusta ja dokumentointia varten
-* automaattiset arvioinnit, jotka havaitsevat virheelliset kyselyt ja reunatapaukset
-* mahdollisuus esittää tarkentavia kysymyksiä monimutkaisemmissa tilanteissa.
+* lisää tauluja ja yhteyksiä, kun tietomalli kasvaa
+* kevyt verkkokäyttöliittymä, jossa liiketoiminnan väki voi kysyä ilman SQL:ää
+* kyselyjen ja vastausten tallennus tarkastusta, koulutusta ja dokumentointia varten
+* automaattiset testit, jotka huomaavat virheelliset kyselyt ja erikoistapaukset
+* tarkentavat kysymykset käyttäjälle monimutkaisissa tilanteissa.
 
-Projekti on vahva pohja tekoälyä hyödyntävälle itsepalveluanalytiikan kerrokselle ABC Groceryn SQL-datan päällä, ja turvallisuus ja oikeellisuus on rakennettu siihen alusta asti.
+Projekti on hyvä pohja itsepalveluanalytiikalle ABC Groceryn tietokannan päällä. Turvallisuus ja oikeellisuus on otettu huomioon alusta asti.
 ___
