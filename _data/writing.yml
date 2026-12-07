@@ -1,7 +1,7 @@
 # Writing / Kirjoituksia: rendered by writing.html and fi/kirjoituksia.html
 intro:
-  en: "I wrote hundreds of investment articles and analyses for Sijoittaja.fi in 2016–2024. My articles on fund selection and ETF structures have been cited as sources in seven Finnish theses. The articles are in Finnish."
-  fi: "Kirjoitin Sijoittaja.fi:hin satoja sijoitusartikkeleita ja -analyyseja vuosina 2016–2024. Rahaston valintaa ja ETF-rakenteita käsitteleviä artikkeleitani on käytetty lähteinä seitsemässä suomalaisessa opinnäytteessä."
+  en: "I wrote hundreds of investment articles and analyses for Sijoittaja.fi in 2016–2024. My articles on fund selection and ETF structures have been cited as sources in seven Finnish theses, listed under the last heading with the number of theses. The articles are in Finnish."
+  fi: "Kirjoitin Sijoittaja.fi:hin satoja sijoitusartikkeleita ja -analyyseja vuosina 2016–2024. Rahaston valintaa ja ETF-rakenteita käsitteleviä artikkeleitani on käytetty lähteinä seitsemässä suomalaisessa opinnäytteessä. Ne on koottu viimeisen otsikon alle opinnäytteiden määrän kanssa."
 
 groups:
   - group:
@@ -68,12 +68,6 @@ groups:
         url: "https://www.sijoittaja.fi/49752/analyysissa-s-pankin-saastorahastot-jarkisijoitus/"
         desc_en: "Analysis of a Finnish bank's fund range."
         desc_fi: "Analyysi suomalaisen pankin rahastovalikoimasta."
-      - title_en: "Synthetic or physical ETF?"
-        title_fi: "Synteettinen vai fyysinen ETF?"
-        year: 2017
-        url: "https://www.sijoittaja.fi/73055/synteettinen-vai-fyysinen-etf/"
-        desc_en: "ETF structures and counterparty risk."
-        desc_fi: "ETF-rakenteet ja vastapuoliriski."
 
   - group:
       en: "Quantitative research"
@@ -97,3 +91,44 @@ groups:
         url: "https://www.sijoittaja.fi/16082/mita-on-kvantitatiivinen-sijoittaminen/"
         desc_en: "Quantitative investing explained in plain language."
         desc_fi: "Kvantitatiivinen sijoittaminen selkokielellä."
+
+  # Theses citing the articles: tyonhaku/01-profiili/sijoittaja-fi-artikkelit.md (CareerOps), bibliographies checked 7-8.12.2026.
+  - group:
+      en: "Cited as sources in theses"
+      fi: "Opinnäytteiden lähteinä"
+    articles:
+      - title_en: "How do I choose the best fund?"
+        title_fi: "Miten valitsen parhaan rahaston?"
+        year: 2021
+        url: "https://www.sijoittaja.fi/85668/miten-valitsen-parhaan-rahaston/"
+        desc_en: "Active, passive and closet index funds, with five questions to ask before choosing each type."
+        desc_fi: "Aktiiviset, passiiviset ja piiloindeksoivat rahastot sekä viisi kysymystä kunkin tyypin valintaan."
+        cited: 6
+      - title_en: "Index fund vs ETF: what is the difference?"
+        title_fi: "Indeksirahasto vs. ETF – mitä eroa?"
+        year: 2021
+        url: "https://www.sijoittaja.fi/149510/indeksirahasto-vs-etf/"
+        desc_en: "Index funds and ETFs compared: benefits, drawbacks and which to choose."
+        desc_fi: "Indeksirahastot ja ETF:t vertailussa: hyödyt, haitat ja kumpaan kannattaa sijoittaa."
+        cited: 2
+      - title_en: "Synthetic or physical ETF?"
+        title_fi: "Synteettinen vai fyysinen ETF?"
+        year: 2017
+        url: "https://www.sijoittaja.fi/73055/synteettinen-vai-fyysinen-etf/"
+        desc_en: "ETF structures and counterparty risk."
+        desc_fi: "ETF-rakenteet ja vastapuoliriski."
+        cited: 1
+      - title_en: "Diversification: how to diversify investments"
+        title_fi: "Hajauttaminen – miten sijoitukset kannattaa hajauttaa?"
+        year: 2020
+        url: "https://www.sijoittaja.fi/61939/miten-sijoitukset-kannattaa-hajauttaa/"
+        desc_en: "Five ways to diversify: across and within asset classes, over time, through rebalancing and by keeping to the big picture."
+        desc_fi: "Viisi tapaa hajauttaa: omaisuusluokkien välillä ja sisällä, ajassa, tasapainottamalla ja suuriin linjoihin keskittymällä."
+        cited: 1
+      - title_en: "Technical analysis: the three key indicators"
+        title_fi: "Tekninen analyysi – 3 tärkeintä indikaattoria"
+        year: 2021
+        url: "https://www.sijoittaja.fi/276210/tekninen-analyysi/"
+        desc_en: "Technical analysis in brief: moving averages, RSI and Bollinger Bands, and common mistakes."
+        desc_fi: "Tekninen analyysi pähkinänkuoressa: liukuva keskiarvo, RSI ja Bollingerin nauhat sekä yleiset virheet."
+        cited: 1

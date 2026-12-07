@@ -6,7 +6,7 @@
   <ul class="writing-list">
     {% for a in g.articles %}{% if lang == 'fi' %}{% assign a_title = a.title_fi %}{% assign a_desc = a.desc_fi %}{% else %}{% assign a_title = a.title_en %}{% assign a_desc = a.desc_en %}{% endif %}
     <li class="writing-item">
-      <a class="writing-link" href="{{ a.url }}" target="_blank" rel="noopener">{{ a_title }}</a> <span class="writing-year">{{ a.year }}</span>
+      <a class="writing-link" href="{{ a.url }}" target="_blank" rel="noopener">{{ a_title }}</a> <span class="writing-year">{{ a.year }}</span>{% if a.cited %} <span class="writing-cited">{% if lang == 'fi' %}lähteenä {{ a.cited }} opinnäytteessä{% else %}cited in {{ a.cited }} {% if a.cited == 1 %}thesis{% else %}theses{% endif %}{% endif %}</span>{% endif %}
       <p class="writing-desc">{{ a_desc }}</p>
     </li>
     {% endfor %}
