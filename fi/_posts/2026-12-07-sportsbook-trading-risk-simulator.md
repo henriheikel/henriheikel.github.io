@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Vedonvälittäjän riskisimulaattori (kehitteillä)"
+title: "Vedonlyöntivälittäjän riskisimulaattori (kehitteillä)"
 image: "/posts/sportsbook-simulator-title.png"
 tags: [SQL, PostgreSQL, Python, Risk]
 lang: fi
