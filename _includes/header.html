@@ -25,6 +25,8 @@
 						{% endif %}
 						<div class="menu-links">
 							<ul class="list-reset">
+								<li class="item"><a class="item-link" href="{{ t.home_url | default: "/" | relative_url }}"><i class="ion ion-ios-folder"></i> {{ t.nav_projects }}</a></li>
+								<li class="item"><a class="item-link" href="{{ t.writing_url | relative_url }}"><i class="ion ion-ios-create"></i> {{ t.nav_writing }}</a></li>
 								{% if t.location or site.location %}<li class="item"><a class="item-link"><i class="ion ion-ios-pin"></i> {{ t.location | default: site.location }}</a></li>{% endif %}
 								{% if site.github %}<li class="item"><a class="item-link" href="{{ site.github }}" target="_blank" rel="noopener noreferrer"><i class="ion ion-logo-github"></i> Github</a></li>{% endif %}
 								{% if site.linkedin or site.linkedln %}<li class="item"><a class="item-link" href="{{ site.linkedin | default: site.linkedln }}" target="_blank" rel="noopener noreferrer"><i class="ion ion-logo-linkedin"></i> LinkedIn</a></li>{% endif %}

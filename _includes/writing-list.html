@@ -1,0 +1,15 @@
+{% include lang.html %}{% assign w = site.data.writing %}
+<div class="writing">
+  <p class="writing-intro">{{ w.intro[lang] }}</p>
+  {% for g in w.groups %}
+  <h2 class="writing-group">{{ g.group[lang] }}</h2>
+  <ul class="writing-list">
+    {% for a in g.articles %}{% if lang == 'fi' %}{% assign a_title = a.title_fi %}{% assign a_desc = a.desc_fi %}{% else %}{% assign a_title = a.title_en %}{% assign a_desc = a.desc_en %}{% endif %}
+    <li class="writing-item">
+      <a class="writing-link" href="{{ a.url }}" target="_blank" rel="noopener">{{ a_title }}</a> <span class="writing-year">{{ a.year }}</span>
+      <p class="writing-desc">{{ a_desc }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</div>
