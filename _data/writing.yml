@@ -14,18 +14,6 @@ groups:
         url: "https://www.sijoittaja.fi/135669/riskipariteetti-rahastot-ja-strategian-piilotetut-riskit/"
         desc_en: "Due diligence on a strategy beyond its backtest: how leverage, reliance on historical correlations and volatility-based risk models can cause large losses when volatility and correlations rise together."
         desc_fi: "Strategian arviointi jälkitestiä pidemmälle: miten vipu, historiallisiin korrelaatioihin nojaaminen ja volatiliteettiin perustuvat riskimallit voivat aiheuttaa suuria tappioita, kun volatiliteetti ja korrelaatiot nousevat yhtä aikaa."
-      - title_en: "Warning signs: indicators that predict equity market declines"
-        title_fi: "Vaaran merkkejä ilmassa – nämä mittarit ennustavat osakemarkkinoiden laskua"
-        year: 2018
-        url: "https://www.sijoittaja.fi/98059/nama-mittarit-ennustavat-osakemarkkinoiden-laskua/"
-        desc_en: "Leading indicators of market risk, linked to my risk-on/risk-off model."
-        desc_fi: "Markkinariskiä ennakoivat mittarit, yhteys risk on/off -malliini."
-      - title_en: "Risk on or off? Investor leverage rising, liquidity falling"
-        title_fi: "Risk on vai off? Sijoittajien velkavipu kasvussa ja likviditeetti laskussa"
-        year: 2021
-        url: "https://www.sijoittaja.fi/270820/risk-on-vai-off-sijoittajien-velkavipu-kasvussa-ja-likviditeetti-laskussa/"
-        desc_en: "Reading the model's signals: sentiment, liquidity and volatility."
-        desc_fi: "Mallin signaalien tulkinta: sentimentti, likviditeetti ja volatiliteetti."
       - title_en: "Why the trade war sent volatility soaring"
         title_fi: "Analyysissa volatiliteetti: miksi kauppasota sai volatiliteetin raketoimaan?"
         year: 2019
@@ -38,12 +26,12 @@ groups:
         url: "https://www.sijoittaja.fi/239195/korkojen-heilunta-ennatysmatalaa-tyynta-myrskyn-edella/"
         desc_en: "Bond market volatility measured with the MOVE index."
         desc_fi: "Korkomarkkinan volatiliteetti MOVE-indeksillä mitattuna."
-      - title_en: "What happens to equities when the Fed starts cutting rates?"
-        title_fi: "Mitä tapahtuu osakkeille, kun Fed aloittaa koronlaskun?"
-        year: 2019
-        url: "https://www.sijoittaja.fi/148366/mita-tapahtuu-osakkeille-kun-fed-aloittaa-koronlaskun/"
-        desc_en: "Monetary policy and equity returns in historical data."
-        desc_fi: "Rahapolitiikka ja osaketuotot historiallisessa datassa."
+      - title_en: "Gold as an investment: return and protection"
+        title_fi: "Kulta sijoituskohteena – näin saat tuottoa ja turvaa kullasta"
+        year: 2020
+        url: "https://www.sijoittaja.fi/255593/kulta-sijoituskohteena/"
+        desc_en: "Gold's expected return and its behaviour in equity market declines, based on Siegel's return series since 1802: gold 0.33% and equities 6.86% a year."
+        desc_fi: "Kullan tuotto-odotus ja käytös osakemarkkinoiden laskuissa. Pohjana Siegelin tuottosarjat vuodesta 1802: kulta 0,33 % ja osakkeet 6,86 % vuodessa."
 
   - group:
       en: "Funds and manager selection"
@@ -79,18 +67,24 @@ groups:
         url: "https://urn.fi/URN:NBN:fi:oulu-202012183392"
         desc_en: "15+ GB of US corporate bond trades (TRACE, 2007–2019), R and SAS. Portfolio sorts and Fama-French alphas extended with credit and interest rate risk factors. Grade 5/5."
         desc_fi: "Yli 15 Gt Yhdysvaltain yrityslainojen kauppadataa (TRACE, 2007–2019), R ja SAS. Portfoliolajittelut ja Fama-French-alfat laajennettuna luotto- ja korkoriskitekijöillä. Arvosana 5/5."
+      - title_en: "What is the momentum effect?"
+        title_fi: "Mikä on momentum-ilmiö?"
+        year: 2020
+        url: "https://www.sijoittaja.fi/60957/mika-on-momentum-ilmio/"
+        desc_en: "The momentum effect and its explanations: behavioural biases, risk and reflexivity, drawing on Hong, Lim and Stein (2000), Sias (2007) and Lesmond, Schill and Zhou (2004)."
+        desc_fi: "Momentum-ilmiön määritelmä ja selitykset: käyttäytymisvirheet, riski ja refleksiivisyys. Lähteinä Hong, Lim ja Stein (2000), Sias (2007) sekä Lesmond, Schill ja Zhou (2004)."
+      - title_en: "Stock market anomalies: a year in the life of the exchange"
+        title_fi: "Anomaliat osakemarkkinoilla – vuosi pörssin elämässä"
+        year: 2018
+        url: "https://www.sijoittaja.fi/62911/anomaliat-osakemarkkinoilla/"
+        desc_en: "Six calendar and event anomalies in research and on the Helsinki exchange: January, May, turn of the month, weekday, earnings announcements and dividends."
+        desc_fi: "Kuusi kalenteri- ja tapahtuma-anomaliaa tutkimuksissa ja Helsingin pörssissä: tammikuu, toukokuu, kuukaudenvaihde, viikonpäivä, tulosjulkistus ja osinko."
       - title_en: "Sell in May: does it really work? 316 years of stock market history"
         title_fi: "Toukokuuilmiö: toimiiko \"Sell in May\" oikeasti? – 316 vuoden pörssihistoria"
         year: 2019
         url: "https://www.sijoittaja.fi/141537/toukokuuilmio-sell-in-may/"
         desc_en: "Interpreting research on 316 years of data, and the practical limits of trading on it."
         desc_fi: "Tutkimuksen tulkinta 316 vuoden datasta ja strategian käytännön rajat."
-      - title_en: "What is quantitative investing?"
-        title_fi: "Mitä on kvantitatiivinen sijoittaminen?"
-        year: 2020
-        url: "https://www.sijoittaja.fi/16082/mita-on-kvantitatiivinen-sijoittaminen/"
-        desc_en: "Quantitative investing explained in plain language."
-        desc_fi: "Kvantitatiivinen sijoittaminen selkokielellä."
 
   # Theses citing the articles: tyonhaku/01-profiili/sijoittaja-fi-artikkelit.md (CareerOps), bibliographies checked 7-8.12.2026.
   - group:
