@@ -8,7 +8,6 @@
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
     {% if alt_exact %}<link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | replace:'index.html','' | absolute_url }}">
     <link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt_href | replace:'index.html','' | absolute_url }}">{% endif %}
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ "/feed.xml" | relative_url }}">
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css?family=Nunito:400,700" rel="stylesheet">
     <!-- Ionicons -->
@@ -26,6 +25,7 @@
         .writing-link { font-weight: 700; }
         .writing-year { margin-left: 6px; font-size: 14px; color: #707890; }
         .writing-cited { margin-left: 6px; font-size: 13px; color: #f58506; white-space: nowrap; }
+        .menu-links .list-reset .item .item-static, .menu-links .list-reset .item .item-static:hover { color: #e7e7e7; cursor: default; }
         .writing-desc { margin: 4px 0 0; font-size: 15px; opacity: 0.85; }
     </style>
 </head>

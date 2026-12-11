@@ -7,7 +7,7 @@ lang: fi
 ref: rag-qa-bot
 ---
 
-Rakensin tässä projektissa päivittäistavarakaupan asiakaspalveluun tekoälyavustajan, joka vastaa asiakkaiden kysymyksiin yrityksen omien ohjeiden perusteella. Menetelmä on **RAG (Retrieval Augmented Generation)**: kielimalli ei vastaa muistinsa varassa, vaan sille haetaan ensin kysymykseen sopivat kohdat yrityksen dokumenteista.
+Tämä on Data Science Infinity -kurssin projekti. Rakensin siinä kuvitteellisen päivittäistavarakaupan ABC Groceryn asiakaspalveluun tekoälyavustajan, joka vastaa asiakkaiden kysymyksiin yrityksen omien ohjeiden perusteella. Menetelmä on **RAG (Retrieval Augmented Generation)**: kielimalli ei vastaa muistinsa varassa, vaan sille haetaan ensin kysymykseen sopivat kohdat yrityksen dokumenteista.
 
 Aloitin perusversiosta. Se lataa sisäiset dokumentit, jakaa ne osiin, muuntaa osat vektoreiksi (embedding) ja tallentaa ne vektoritietokantaan (vector database). Kysymyksen tullessa se hakee osuvimmat kohdat ja muodostaa vastauksen niiden pohjalta.
 
@@ -42,9 +42,9 @@ ___
 
 ### Tausta <a name="overview-context"></a>
 
-Asiakas on päivittäistavarakauppa, jonka asiakaspalveluun tulee paljon kysymyksiä aukioloajoista, tuotteiden saatavuudesta, kotiinkuljetuksesta, kanta-asiakaskorteista, maksamisesta ja myymälöiden toiminnasta.
+ABC Grocery on kurssin kuvitteellinen päivittäistavarakauppa, jonka asiakaspalveluun tulee paljon kysymyksiä aukioloajoista, tuotteiden saatavuudesta, kotiinkuljetuksesta, kanta-asiakaskorteista, maksamisesta ja myymälöiden toiminnasta.
 
-Asiakas halusi **tekoälyavustajan**, joka vastaa näihin kysymyksiin oikein ja aina samalla tavalla ja käyttää vain hyväksyttyä sisäistä tietoa.
+Kauppa halusi **tekoälyavustajan**, joka vastaa näihin kysymyksiin oikein ja aina samalla tavalla ja käyttää vain hyväksyttyä sisäistä tietoa.
 
 ### Mitä tein <a name="overview-actions"></a>
 

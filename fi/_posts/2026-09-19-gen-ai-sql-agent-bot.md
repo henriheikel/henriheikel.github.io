@@ -7,7 +7,7 @@ lang: fi
 ref: sql-agent-bot
 ---
 
-Rakensin tässä projektissa päivittäistavarakaupalle **SQL-agentin**. Se ottaa vastaan tavallisella kielellä kirjoitetun kysymyksen, kirjoittaa siitä PostgreSQL-kyselyn ja ajaa sen yrityksen tietokannassa.
+Tämä on Data Science Infinity -kurssin projekti. Rakensin siinä kuvitteelliselle päivittäistavarakaupalle ABC Grocerylle **SQL-agentin**. Se ottaa vastaan tavallisella kielellä kirjoitetun kysymyksen, kirjoittaa siitä PostgreSQL-kyselyn ja ajaa sen yrityksen tietokannassa.
 
 Agentti selvittää ensin, mitä käyttäjä haluaa tietää. Sitten se suunnittelee, miten vastaus saadaan SQL:llä, kirjoittaa ja ajaa kyselyn ja kertoo tuloksen selkeällä kielellä.
 

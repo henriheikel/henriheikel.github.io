@@ -7,7 +7,7 @@ lang: en
 ref: rag-qa-bot
 ---
 
-In this project I build a real, production-style AI assistant for a grocery retail client, capable of answering customer help-desk questions using **Retrieval Augmented Generation (RAG)**.  
+This is a course project from Data Science Infinity. I build an AI assistant that answers customer help-desk questions for ABC Grocery, the course's fictional grocery retailer, using **Retrieval Augmented Generation (RAG)**.  
 
 I begin by building a core RAG system that loads internal documents, chunks them intelligently, embeds them into a vector database, retrieves relevant content, and generates grounded answers.  
 
@@ -42,9 +42,9 @@ ___
 
 ### Context <a name="overview-context"></a>
 
-The client, a grocery retailer, operates a busy customer help-desk, answering queries around store hours, product availability, delivery services, loyalty cards, payments, and general store operations.
+ABC Grocery, the fictional grocery retailer in the course case, runs a busy customer help-desk, answering queries around store hours, product availability, delivery services, loyalty cards, payments, and general store operations.
 
-They need an **AI assistant** that can answer these questions accurately, consistently, and safely, using only approved internal information.
+It needs an **AI assistant** that can answer these questions accurately, consistently, and safely, using only approved internal information.
 
 ### Actions <a name="overview-actions"></a>
 

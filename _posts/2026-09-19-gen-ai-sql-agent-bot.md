@@ -7,7 +7,7 @@ lang: en
 ref: sql-agent-bot
 ---
 
-In this project I build a practical **SQL AI Agent** for a grocery retail client, capable of taking natural-language questions and turning them into accurate PostgreSQL queries against their database.
+This is a course project from Data Science Infinity. I build a practical **SQL AI Agent** for ABC Grocery, the course's fictional grocery retailer. The agent takes natural-language questions and turns them into accurate PostgreSQL queries against the company's database.
 
 The agent is able to; interpret the user's intent, plan how to answer it using SQL, write an appropriate query, execute that query on the database, and return a clear natural-language answer  
 
