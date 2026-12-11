@@ -1,0 +1,15 @@
+{% include lang.html %}{% assign w = site.data.writing %}
+{% assign featured = "" | split: "" %}{% for g in w.groups %}{% for a in g.articles %}{% if a.featured %}{% assign featured = featured | push: a %}{% endif %}{% endfor %}{% endfor %}
+{% assign featured = featured | sort: "featured" %}
+<section class="home-section home-writing">
+  <h2 class="home-section-title">{% if lang == 'fi' %}Valitut kirjoitukset{% else %}Selected writing{% endif %}</h2>
+  <ul class="writing-list">
+    {% for a in featured %}{% if lang == 'fi' %}{% assign a_title = a.title_fi %}{% assign a_desc = a.short_fi | default: a.desc_fi %}{% else %}{% assign a_title = a.title_en %}{% assign a_desc = a.short_en | default: a.desc_en %}{% endif %}
+    <li class="writing-item">
+      <a class="writing-link" href="{{ a.url }}" target="_blank" rel="noopener">{{ a_title }}</a> <span class="writing-year">{{ a.year }}</span>{% if a.cited %} <span class="writing-cited">{% if lang == 'fi' %}lähteenä {{ a.cited }} opinnäytteessä{% else %}cited in {{ a.cited }} {% if a.cited == 1 %}thesis{% else %}theses{% endif %}{% endif %}</span>{% endif %}
+      <p class="writing-desc">{{ a_desc }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="home-more"><a href="{{ t.writing_url | relative_url }}">{% if lang == 'fi' %}Kaikki kirjoitukset (suomeksi) →{% else %}All writing (in Finnish) →{% endif %}</a></p>
+</section>

@@ -1,0 +1,25 @@
+# "What I do" on the home page (_includes/home-about.html).
+# Claims only from approved CareerOps master CV blocks (profiili/master-cv.md):
+# sfr-paatokset-en, sfr-kunta-en, sfr-o-tyokalut-en, sij-an-allokaatiomalli-en, koulutus-gradu, sij-artikkelit-opinnaytteet.
+title:
+  en: "What I do"
+  fi: "Mitä teen"
+items:
+  - label:
+      en: "Portfolio and manager analysis"
+      fi: "Salkku- ja varainhoitaja-analyysi"
+    text:
+      en: "I analyse the returns, risks and fees of portfolios and their asset managers for institutional investors such as municipalities, foundations and parishes. For one municipality, the analysis led to a tender that cut equity and fixed income fees from 0.56% to 0.36% a year."
+      fi: "Analysoin kuntien, säätiöiden, seurakuntien ja muiden instituutiosijoittajien sijoitussalkkujen ja varainhoitajien tuotot, riskit ja kulut. Yhden kunnan kohdalla analyysi johti kilpailutukseen, jossa osake- ja korkosijoitusten kulutaso laski 0,56 %:sta 0,36 %:iin vuodessa."
+  - label:
+      en: "Risk and monitoring tools"
+      fi: "Riski- ja seurantatyökalut"
+    text:
+      en: "I build tools in Excel, Power BI, Alteryx and Python that measure market and portfolio risk and expected returns. I built and backtested a rules-based risk signal model for tactical allocation. It was used in portfolio management and is still in use seven years later."
+      fi: "Rakennan Excelillä, Power BI:llä, Alteryxilla ja Pythonilla työkaluja, jotka mittaavat markkina- ja salkkuriskiä ja tuotto-odotuksia. Rakensin ja jälkitestasin taktisen allokaation sääntöpohjaisen riskisignaalimallin, jota käytettiin salkunhoidossa ja joka on yhä käytössä seitsemän vuotta myöhemmin."
+  - label:
+      en: "Research and writing"
+      fi: "Tutkimus ja kirjoittaminen"
+    text:
+      en: "My master's thesis tested whether changes in liquidity predict corporate bond returns. I have written hundreds of investment articles, and those on fund selection and ETF structures have been cited as sources in seven Finnish theses."
+      fi: "Pro gradussani testasin, ennustaako likviditeetin muutos yrityslainojen tuottoja. Olen kirjoittanut satoja sijoitusartikkeleita, ja rahaston valintaa ja ETF-rakenteita käsitteleviä artikkeleitani on käytetty lähteinä seitsemässä suomalaisessa opinnäytteessä."

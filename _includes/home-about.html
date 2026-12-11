@@ -1,0 +1,12 @@
+{% include lang.html %}{% assign ab = site.data.about %}
+<section class="home-section home-about">
+  <h2 class="home-section-title">{{ ab.title[lang] }}</h2>
+  <div class="row">
+    {% for it in ab.items %}
+    <div class="col col-12 col-t-4 home-about-item">
+      <h3 class="home-about-label">{{ it.label[lang] }}</h3>
+      <p>{{ it.text[lang] }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

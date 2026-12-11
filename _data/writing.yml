@@ -1,4 +1,5 @@
-# Writing / Kirjoituksia: rendered by writing.html and fi/kirjoituksia.html
+# Writing / Kirjoituksia: rendered by writing.html and fi/kirjoituksia.html.
+# featured: order on the home page (_includes/home-writing.html); short_en/short_fi replace desc there.
 intro:
   en: "I wrote hundreds of investment articles and analyses for Sijoittaja.fi in 2016–2024. My articles on fund selection and ETF structures have been cited as sources in seven Finnish theses, listed under the last heading with the number of theses. The articles are in Finnish."
   fi: "Kirjoitin Sijoittaja.fi:hin satoja sijoitusartikkeleita ja -analyyseja vuosina 2016–2024. Rahaston valintaa ja ETF-rakenteita käsitteleviä artikkeleitani on käytetty lähteinä seitsemässä suomalaisessa opinnäytteessä. Ne on koottu viimeisen otsikon alle opinnäytteiden määrän kanssa."
@@ -12,6 +13,9 @@ groups:
         title_fi: "Riskipariteetti-rahastot ja strategian piilotetut riskit"
         year: 2019
         url: "https://www.sijoittaja.fi/135669/riskipariteetti-rahastot-ja-strategian-piilotetut-riskit/"
+        featured: 1
+        short_en: "How leverage and reliance on historical correlations can turn into large losses when volatility and correlations rise together. The risks materialised in the 2020 Covid crash."
+        short_fi: "Miten vipu ja historiallisiin korrelaatioihin nojaaminen voivat aiheuttaa suuria tappioita, kun volatiliteetti ja korrelaatiot nousevat yhtä aikaa. Riskit toteutuivat koronakriisissä 2020."
         desc_en: "Due diligence on a strategy beyond its backtest: how leverage, reliance on historical correlations and volatility-based risk models can cause large losses when volatility and correlations rise together."
         desc_fi: "Strategian arviointi jälkitestiä pidemmälle: miten vipu, historiallisiin korrelaatioihin nojaaminen ja volatiliteettiin perustuvat riskimallit voivat aiheuttaa suuria tappioita, kun volatiliteetti ja korrelaatiot nousevat yhtä aikaa."
       - title_en: "Why the trade war sent volatility soaring"
@@ -65,6 +69,9 @@ groups:
         title_fi: "Pro gradu: Ennustaako muutos arvopaperitason likviditeetissä yrityslainan tulevia tuottoja?"
         year: 2020
         url: "https://urn.fi/URN:NBN:fi:oulu-202012183392"
+        featured: 2
+        short_en: "15+ GB of US corporate bond trades (TRACE, 2007–2019) in R and SAS. Grade 5/5."
+        short_fi: "Yli 15 Gt Yhdysvaltain yrityslainojen kauppadataa (TRACE, 2007–2019) R:llä ja SAS:lla. Arvosana 5/5."
         desc_en: "15+ GB of US corporate bond trades (TRACE, 2007–2019), R and SAS. Portfolio sorts and Fama-French alphas extended with credit and interest rate risk factors. Grade 5/5."
         desc_fi: "Yli 15 Gt Yhdysvaltain yrityslainojen kauppadataa (TRACE, 2007–2019), R ja SAS. Portfoliolajittelut ja Fama-French-alfat laajennettuna luotto- ja korkoriskitekijöillä. Arvosana 5/5."
       - title_en: "What is the momentum effect?"
@@ -95,6 +102,7 @@ groups:
         title_fi: "Miten valitsen parhaan rahaston?"
         year: 2021
         url: "https://www.sijoittaja.fi/85668/miten-valitsen-parhaan-rahaston/"
+        featured: 3
         desc_en: "Active, passive and closet index funds, with five questions to ask before choosing each type."
         desc_fi: "Aktiiviset, passiiviset ja piiloindeksoivat rahastot sekä viisi kysymystä kunkin tyypin valintaan."
         cited: 6
