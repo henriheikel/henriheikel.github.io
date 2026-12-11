@@ -17,6 +17,7 @@ url: "" # the base hostname & protocol for your site, e.g. http://example.com
 # About Section
 subtitle: Risk analytics <span style="color:#f58506">portfolio</span>
 location: "Finland"
+avatar_image: /img/henri-heikel.jpg
 
 #-------------------------------
 # Contact links
