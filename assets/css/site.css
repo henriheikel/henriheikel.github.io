@@ -1,10 +1,9 @@
-@font-face { font-family: SourceSans; font-weight: 400; font-display: swap; src: url("../fonts/source-sans-3-400.woff2") format("woff2"); }
-@font-face { font-family: SourceSans; font-weight: 600; font-display: swap; src: url("../fonts/source-sans-3-600.woff2") format("woff2"); }
-@font-face { font-family: SourceSerif; font-weight: 400; font-display: swap; src: url("../fonts/source-serif-4-400.woff2") format("woff2"); }
-@font-face { font-family: SourceSerif; font-weight: 600; font-display: swap; src: url("../fonts/source-serif-4-600.woff2") format("woff2"); }
+/* Newsreader and Public Sans, SIL Open Font License 1.1, latin subsets from Fontsource. */
+@font-face { font-family: PublicSans; font-weight: 100 900; font-display: swap; src: url("../fonts/public-sans-latin-wght.woff2") format("woff2"); }
+@font-face { font-family: NewsreaderVF; font-weight: 200 800; font-display: swap; src: url("../fonts/newsreader-latin-opsz.woff2") format("woff2"); }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: #142744; font: 18px/1.48 SourceSans, Arial, sans-serif; }
+body { margin: 0; background: #fff; color: #142744; font: 17px/1.5 PublicSans, Arial, sans-serif; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 summary { cursor: pointer; }
 :focus-visible { outline: 3px solid #598de2; outline-offset: 3px; }
@@ -13,7 +12,7 @@ summary { cursor: pointer; }
 main { flex: 1; }
 
 h1, h2, h3, p, figure { margin: 0; }
-h1, h2, h3 { font: 400 42px/1.09 SourceSerif, Georgia, serif; letter-spacing: -.035em; text-wrap: balance; }
+h1, h2, h3 { font: 500 42px/1.1 NewsreaderVF, Georgia, serif; font-variation-settings: "opsz" 12; letter-spacing: -.03em; text-wrap: balance; }
 h3 { font-size: 30px; }
 p { max-width: 60ch; text-wrap: pretty; }
 p + p { margin-top: 14px; }
@@ -31,8 +30,9 @@ p + p { margin-top: 14px; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 58px; font-size: 20px; scroll-margin-top: 24px; }
 
 .hero { display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: 6cqw; padding: 48px var(--pad) 65px; background: #112840; color: #fafbff; border-top: 1px solid #ffffff30; }
-.hero h1 { font-size: clamp(48px, 7cqw, 97px); }
-.hero p { font-size: 23px; color: #dbe5f4; max-width: 41ch; margin: 24px 0 32px; }
+/* Low optical size keeps the thin strokes of the name from disappearing at display size. */
+.hero h1 { font-size: clamp(48px, 7cqw, 90px); font-weight: 465; font-variation-settings: "opsz" 6; letter-spacing: -.025em; }
+.hero p { font-size: 20px; color: #dbe5f4; max-width: 46ch; margin: 24px 0 32px; }
 .hero a { display: inline-block; border-bottom: 1px solid #aebed4; text-decoration: none; padding-bottom: 5px; }
 .hero a:hover { color: #aacffb; }
 .portrait { width: 100%; max-width: 365px; height: auto; display: block; justify-self: end; border-radius: 49% 49% 0 0; }
@@ -45,14 +45,11 @@ p + p { margin-top: 14px; }
 .projects article h3 a { text-decoration: none; }
 .projects article h3 a:hover { text-decoration: underline; }
 .projects article p { margin: 9px 0; }
-.play { font-weight: 600; color: var(--accent); }
-details { margin-top: 12px; }
-summary { font-weight: 600; color: var(--accent); padding-block: 5px; }
-details p { font-size: 17px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; color: var(--accent); }
 
-.essay { background: #fff; padding-inline: max(24px, (100cqw - 698px) / 2); font: 400 21px/1.6 SourceSerif, Georgia, serif; }
+.essay { background: #fff; padding-inline: max(24px, (100cqw - 698px) / 2); font: 400 21px/1.6 NewsreaderVF, Georgia, serif; }
 .essay h2 { font-size: clamp(40px, 5cqw, 64px); margin: 12px 0 30px; }
-.essay .meta { font-family: SourceSans, Arial, sans-serif; }
+.essay .meta { font-family: PublicSans, Arial, sans-serif; }
 
 .writing-selected { background: #edf2f8; }
 .writing-list { list-style: none; margin: 0; padding: 0; }
@@ -83,6 +80,14 @@ details p { font-size: 17px; }
 .text blockquote { margin: 0 0 16px; padding-left: 16px; border-left: 3px solid var(--line); }
 .tags-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .post-nav { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* Kiri, a small bird hidden once per page for the reader to find. */
+.writing-selected .writing-item:nth-child(2), .page-post .site-footer, .kiri-line { position: relative; }
+.writing-selected .writing-item:nth-child(2)::after, .page-post .site-footer::after, .kiri-line::after { content: ""; position: absolute; pointer-events: none; background: center / contain no-repeat; }
+.writing-selected .writing-item:nth-child(2)::after { width: 20px; height: 20px; right: 12px; top: -17px; background-image: url("../../img/kiri/piilo-2.svg"); }
+.page-post .site-footer::after { width: 16px; height: 16px; right: calc(var(--pad) + 24px); top: -16px; background-image: url("../../img/kiri/piilo-1.svg"); }
+.kiri-line { border-top: 1px solid var(--line); margin: 40px 0 24px; }
+.kiri-line::after { width: 24px; height: 24px; left: calc(30% - 24px); bottom: 2px; background-image: url("../../img/kiri/piilo-3.svg"); }
 
 @container (max-width: 740px) {
   .hero, .projects, .writing-selected { --pad: 6cqw; }

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: SQL-agentti, joka vastaa kysymyksiin pilvitietokannasta
-image: "/posts/gen-ai-sql-agent-title-img.webp"
+image: "/projects/sql.svg"
 tags: [GenAI, SQL, Agents, Python, LangChain, PostgreSQL]
 lang: fi
 ref: sql-agent-bot

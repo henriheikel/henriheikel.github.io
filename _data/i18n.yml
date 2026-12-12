@@ -1,10 +1,8 @@
 en:
   description: "MSc in Finance with nearly nine years in investment analysis. I build tools that measure market and portfolio risk and turn the data into monitoring and reports that investors act on. This page collects projects I build outside client work, with synthetic data and open code."
   brand: "Investment analysis"
-  intro: "I monitor portfolio risk, returns and fees for institutional investors. When I check fees, I compare what managers charged with what each client agreed to pay."
   explore: "Explore my projects ↓"
   projects_title: "Selected projects"
-  details: "Project details"
   writeup: "Read the write-up →"
   play: "Play the prototype (in Finnish) →"
   writing_title: "Selected writing"
@@ -27,10 +25,8 @@ en:
 fi:
   description: "Olen rahoituksen KTM ja tehnyt sijoitusanalyysiä lähes yhdeksän vuotta. Rakennan työkaluja markkina- ja salkkuriskin mittaamiseen ja teen datasta seurantaa ja raportteja, joiden pohjalta sijoittajat tekevät päätöksiä. Tälle sivulle olen koonnut projekteja, joita teen asiakastyön ohessa synteettisellä datalla ja avoimella koodilla."
   brand: "Sijoitusanalyysi"
-  intro: "Seuraan instituutiosijoittajien salkkujen riskiä, tuottoja ja kuluja. Kun tarkistan kuluja, vertaan varainhoitajien veloituksia siihen, mitä kunkin asiakkaan kanssa on sovittu."
   explore: "Tutustu projekteihin ↓"
   projects_title: "Valitut projektit"
-  details: "Lisää projektista"
   writeup: "Lue projektisivu →"
   play: "Pelaa prototyyppiä →"
   writing_title: "Valitut kirjoitukset"

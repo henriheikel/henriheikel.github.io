@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Building an AI Help-Desk Assistant Using RAG (Retrieval Augmented Generation)
-image: "/posts/gen-ai-rag-title-img.webp"
+image: "/projects/rag.svg"
 tags: [GenAI, RAG, LLMs, Python, LangChain]
 lang: en
 ref: rag-qa-bot

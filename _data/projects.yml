@@ -1,5 +1,5 @@
 # Project rows on the home page, in order. ref matches the post front matter (link to the write-up).
-- image: /img/projects/multi-asset.svg
+- image: /img/projects/risk.svg
   status: {en: "Project outline", fi: "Projektisuunnitelma"}
   title: {en: "Multi-asset portfolio risk", fi: "Monen omaisuusluokan salkun riski"}
   question:
@@ -9,7 +9,7 @@
     en: "The proposed test compares three estimates of value at risk with subsequent losses on a portfolio of equities, bonds and commodities."
     fi: "Testissä on tarkoitus verrata kolmea value at risk -arviota niitä seuranneisiin tappioihin osakkeista, joukkolainoista ja hyödykkeistä koostuvassa salkussa."
 
-- image: /img/posts/sportsbook-simulator-title.webp
+- image: /img/projects/sportsbook.svg
   ref: sportsbook-simulator
   play: /play/sportsbook/
   status: {en: "Playable prototype, in development", fi: "Pelattava prototyyppi, kehitteillä"}
@@ -21,24 +21,24 @@
     en: "A simulated season makes it possible to check which customers a trading desk would flag by mistake. The desk can also change stake limits and measure the cost of each decision."
     fi: "Simuloidulla kaudella voi tarkistaa, ketkä asiakkaat trading-tiimi merkitsisi virheellisesti. Tiimi voi myös muuttaa panosrajoja ja mitata, mitä kukin päätös maksaa."
 
-- image: /img/posts/gen-ai-sql-agent-title-img.webp
+- image: /img/projects/sql.svg
   ref: sql-agent-bot
   status: {en: "Course project · Data Science Infinity", fi: "Kurssiprojekti · Data Science Infinity"}
-  title: {en: "SQL for a grocery store", fi: "SQL ruokakaupalle"}
+  title: {en: "Building an AI SQL Agent On A Live Cloud-Based Database", fi: "SQL-agentti, joka vastaa kysymyksiin pilvitietokannasta"}
   question:
-    en: "Which products sell best? A language model turns a question into a PostgreSQL query."
-    fi: "Mitkä tuotteet myyvät parhaiten? Kielimalli muuntaa kysymyksen PostgreSQL-kyselyksi."
+    en: "What is the average transaction worth, and which customers live furthest from the store?"
+    fi: "Kuinka suuri on keskiostos, ja ketkä asiakkaat asuvat kauimpana kaupasta?"
   more:
-    en: "The agent runs the query against a fictional retailer’s database and explains the result in plain English."
-    fi: "Agentti ajaa kyselyn kuvitteellisen kauppaketjun tietokantaan ja selittää tuloksen selkokielellä."
+    en: "The agent turns a question in plain English into a PostgreSQL query, runs it and explains the result, so a decision maker gets the answer without writing SQL."
+    fi: "Agentti muuntaa selkokielisen kysymyksen PostgreSQL-kyselyksi, ajaa sen ja selittää tuloksen, joten päätöksentekijä saa vastauksen kirjoittamatta SQL:ää."
 
-- image: /img/posts/gen-ai-rag-title-img.webp
+- image: /img/projects/rag.svg
   ref: rag-qa-bot
   status: {en: "Course project · Data Science Infinity", fi: "Kurssiprojekti · Data Science Infinity"}
-  title: {en: "Help desk search", fi: "Asiakaspalvelun haku"}
+  title: {en: "Building an AI Help-Desk Assistant Using RAG", fi: "Asiakaspalvelun tekoälyavustaja RAG-menetelmällä"}
   question:
-    en: "An assistant looks up answers in a fictional grocery store’s internal documents."
-    fi: "Avustaja etsii vastaukset kuvitteellisen ruokakaupan sisäisistä dokumenteista."
+    en: "Can an assistant answer customers using only approved company information?"
+    fi: "Voiko avustaja vastata asiakkaille pelkästään yrityksen hyväksymien tietojen pohjalta?"
   more:
-    en: "The assistant retrieves relevant passages before drafting an answer. It keeps track of follow-up questions within a conversation."
-    fi: "Avustaja hakee olennaiset kohdat ennen kuin se kirjoittaa vastauksen. Se pitää jatkokysymykset mukana saman keskustelun sisällä."
+    en: "It retrieves the relevant passages from internal documents, answers from them and says when they don’t cover the question."
+    fi: "Avustaja hakee sisäisistä dokumenteista olennaiset kohdat, vastaa niiden pohjalta ja kertoo, jos ne eivät kata kysymystä."
