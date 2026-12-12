@@ -2,12 +2,11 @@
 {%- include lang.html -%}
 <html lang="{{ lang }}">
 {% include head.html %}
-
 <body>
+  <div class="page">
     {% include header.html %}
-    {{ content }}
+    <main>{{ content }}</main>
     {% include footer.html %}
-    {% include footer-end.html %}
+  </div>
 </body>
-
 </html>

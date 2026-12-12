@@ -27,7 +27,7 @@ alt_url: /fi/tags/
     {% for post in tagged_posts %}{% if post.title != null %}
     <div class="tag-item">
       <div class="tag-text">
-        <a class="tag-link" href="{{ root_url }}{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a> | <small><span class="tag-time"><i class="ion ion-md-time"></i>{% include read-time.html %}</span></small>
+        <a class="tag-link" href="{{ root_url }}{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
       </div>
     </div>
     {% endif %}{% endfor %}

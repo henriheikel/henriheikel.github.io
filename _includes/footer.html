@@ -1,25 +1,8 @@
-{% include lang.html %}<footer class="footer">
-    <div class="container">
-        <div class="row">
-            <div class="col col-12">
-                <div class="footer-top">
-                    <h2 class="logo-title">
-                        <a href="{{ t.home_url | default: "/" | relative_url }}" class="logo-text">{{ site.title }}</a>
-                    </h2>
-                    <div class="top"><i class="ion ion-ios-arrow-up"></i></div>
-                </div>
-                <div class="footer-bottom">
-                    <div class="copyright">
-                        <p>&copy; {{site.time | date: '%Y'}} {{ site.title }} Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a></p>
-                    </div>
-                    <div class="footer-social">
-                        <ul class="list-reset">
-                            {% if site.github %}<li><a href="{{ site.github }}"><i class="ion ion-logo-github"></i> Github</a></li>{% endif %}
-                            {% if site.linkedln %}<li><a href="{{ site.linkedln }}"><i class="ion ion-logo-linkedin"></i> LinkedIn</a></li>{% endif %}
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</footer> <!-- /.footer -->
+{% include lang.html %}
+<footer class="site-footer" id="contact">
+  <span>{{ t.contact }}</span>
+  <nav>
+    <a href="{{ site.linkedin }}">LinkedIn ↗</a>
+    <a href="{{ site.github }}">GitHub ↗</a>
+  </nav>
+</footer>

@@ -1,16 +1,1 @@
-{% include lang.html %}
-{% assign words_per_minute = site.words_per_minute | default: 200 %}
-
-{% if post.read_time %}
-  {% assign words = post.content | strip_html | number_of_words %}
-{% elsif page.read_time %}
-  {% assign words = page.content | strip_html | number_of_words %}
-{% endif %}
-
-{% if words < words_per_minute %}
-  {{ t.less_than }} 1 {{ t.minute_read }}
-{% elsif words == words_per_minute %}
-  1 {{ t.minute_read }}
-{% else %}
-  {{ words | divided_by:words_per_minute }} {{ t.minute_read }}
-{% endif %}
+{% include lang.html %}{% assign words = page.content | strip_html | number_of_words %}{% if words < 200 %}{{ t.less_than }} 1 {{ t.minute_read }}{% else %}{{ words | divided_by: 200 }} {{ t.minute_read }}{% endif %}

@@ -1,50 +1,24 @@
-# Remote theme directory
-remote_theme: analytics-link/analytics-link.github.io
-
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-remote-theme
 
-#-------------------------------
-# General Site Settings
 title: Henri Heikel
 description: "MSc in Finance with nearly nine years in investment analysis. I build tools that measure market and portfolio risk and turn the data into monitoring and reports that investors act on. This page collects projects I build outside client work, with synthetic data and open code."
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+baseurl: ""
+url: "https://henriheikel.github.io"
 
-#-------------------------------
-# About Section
-subtitle: Risk analytics <span style="color:#f58506">portfolio</span>
-location: "Finland"
-avatar_image: /img/henri-heikel.jpg
-
-#-------------------------------
-# Contact links
-linkedln: "https://www.linkedin.com/in/henriheikel"
+linkedin: "https://www.linkedin.com/in/henriheikel"
 github: "https://github.com/henriheikel"
 
-sass:
-  sass_dir: _sass
-  style: compressed # possible values: nested expanded compact compressed
 
 defaults:
   - scope:
       type: posts
     values:
       layout: post
-      read_time: true
-      share: false
 
-
-#-------------------------------
-# Exclude from processing.
-# exclude:
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
-
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - tilanne.md
+  - vendor

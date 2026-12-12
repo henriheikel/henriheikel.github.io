@@ -1,36 +1,15 @@
 <head>
     {% include alt-url.html %}
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-    <meta name="description" content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ t.description | default: site.description }}{% endif %}" />
+    <title>{% if page.title %}{{ page.title | escape }} · {{ site.title }}{% else %}{{ site.title | escape }}{% endif %}</title>
+    <meta name="description" content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ t.description }}{% endif %}">
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
     {% if alt_exact %}<link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | replace:'index.html','' | absolute_url }}">
     <link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt_href | replace:'index.html','' | absolute_url }}">{% endif %}
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css?family=Nunito:400,700" rel="stylesheet">
-    <!-- Ionicons -->
-    <link href="https://unpkg.com/ionicons@4.2.2/dist/css/ionicons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
-    <style>
-        .lang-switch { font-size: 14px; font-weight: 400; }
-        .lang-switch .current { font-weight: 700; }
-        .header .lang-switch { text-align: right; margin-bottom: 8px; }
-        .post-head .lang-switch { margin-bottom: 12px; }
-        .writing-intro { margin-bottom: 30px; }
-        .writing-group { margin: 40px 0 15px; color: #f58506; }
-        .writing-list { margin: 0; padding: 0; list-style: none; }
-        .writing-item { margin-bottom: 20px; }
-        .writing-link { font-weight: 700; }
-        .writing-year { margin-left: 6px; font-size: 14px; color: #707890; }
-        .writing-cited { margin-left: 6px; font-size: 13px; color: #f58506; white-space: nowrap; }
-        .menu-links .list-reset .item .item-static, .menu-links .list-reset .item .item-static:hover { color: #e7e7e7; cursor: default; }
-        .home-section { margin: 20px 0 60px; padding: 0 10px; }
-        .home-section-title { margin-bottom: 24px; color: #f58506; }
-        .home-about-label { font-size: 18px; margin-bottom: 8px; }
-        .home-about-item p { font-size: 16px; line-height: 1.6; opacity: 0.9; }
-        .home-more { margin-top: 10px; font-weight: 700; }
-        .writing-desc { margin: 4px 0 0; font-size: 15px; opacity: 0.85; }
-    </style>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="{{ "/assets/css/site.css" | relative_url }}">
 </head>

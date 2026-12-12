@@ -1,0 +1,44 @@
+# Project rows on the home page, in order. ref matches the post front matter (link to the write-up).
+- image: /img/projects/multi-asset.svg
+  status: {en: "Project outline", fi: "Projektisuunnitelma"}
+  title: {en: "Multi-asset portfolio risk", fi: "Monen omaisuusluokan salkun riski"}
+  question:
+    en: "How often does a portfolio lose more than its risk estimate suggests?"
+    fi: "Kuinka usein salkku häviää enemmän kuin riskiarvio antaa ymmärtää?"
+  more:
+    en: "The proposed test compares three estimates of value at risk with subsequent losses on a portfolio of equities, bonds and commodities."
+    fi: "Testissä on tarkoitus verrata kolmea value at risk -arviota niitä seuranneisiin tappioihin osakkeista, joukkolainoista ja hyödykkeistä koostuvassa salkussa."
+
+- image: /img/posts/sportsbook-simulator-title.webp
+  ref: sportsbook-simulator
+  play: /play/sportsbook/
+  status: {en: "Playable prototype, in development", fi: "Pelattava prototyyppi, kehitteillä"}
+  title: {en: "Sportsbook simulator", fi: "Vedonlyöntisimulaattori"}
+  question:
+    en: "How much could a bookmaker lose if all the favourites win?"
+    fi: "Kuinka paljon vedonlyöntiyhtiö voi hävitä, jos kaikki suosikit voittavat?"
+  more:
+    en: "A simulated season makes it possible to check which customers a trading desk would flag by mistake. The desk can also change stake limits and measure the cost of each decision."
+    fi: "Simuloidulla kaudella voi tarkistaa, ketkä asiakkaat trading-tiimi merkitsisi virheellisesti. Tiimi voi myös muuttaa panosrajoja ja mitata, mitä kukin päätös maksaa."
+
+- image: /img/posts/gen-ai-sql-agent-title-img.webp
+  ref: sql-agent-bot
+  status: {en: "Course project · Data Science Infinity", fi: "Kurssiprojekti · Data Science Infinity"}
+  title: {en: "SQL for a grocery store", fi: "SQL ruokakaupalle"}
+  question:
+    en: "Which products sell best? A language model turns a question into a PostgreSQL query."
+    fi: "Mitkä tuotteet myyvät parhaiten? Kielimalli muuntaa kysymyksen PostgreSQL-kyselyksi."
+  more:
+    en: "The agent runs the query against a fictional retailer’s database and explains the result in plain English."
+    fi: "Agentti ajaa kyselyn kuvitteellisen kauppaketjun tietokantaan ja selittää tuloksen selkokielellä."
+
+- image: /img/posts/gen-ai-rag-title-img.webp
+  ref: rag-qa-bot
+  status: {en: "Course project · Data Science Infinity", fi: "Kurssiprojekti · Data Science Infinity"}
+  title: {en: "Help desk search", fi: "Asiakaspalvelun haku"}
+  question:
+    en: "An assistant looks up answers in a fictional grocery store’s internal documents."
+    fi: "Avustaja etsii vastaukset kuvitteellisen ruokakaupan sisäisistä dokumenteista."
+  more:
+    en: "The assistant retrieves relevant passages before drafting an answer. It keeps track of follow-up questions within a conversation."
+    fi: "Avustaja hakee olennaiset kohdat ennen kuin se kirjoittaa vastauksen. Se pitää jatkokysymykset mukana saman keskustelun sisällä."

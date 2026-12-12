@@ -1,13 +1,17 @@
 ---
 layout: post
 title: "Vedonlyöntiyhtiön riskisimulaattori (kehitteillä)"
-image: "/posts/sportsbook-simulator-title.png"
+image: "/posts/sportsbook-simulator-title.webp"
 tags: [SQL, PostgreSQL, Python, Risk]
 lang: fi
 ref: sportsbook-simulator
 ---
 
 Projekti on kehitteillä, ja ensimmäinen versio on tarkoitus julkaista tammikuussa 2027. Tällä sivulla kerron, mitä rakennan ja miten aion testata sen. Koodi ja tulokset tulevat myöhemmin julkiseen repoon.
+
+Pelin varhaisversiota voi jo [pelata selaimessa](/play/sportsbook/). Hinnoittelet otteluita, asetat panosrajoja ja arvioit asiakkaita, ja joka ilta peli näyttää, kuinka suuri osa tuloksesta johtui päätöksistäsi ja kuinka suuri tuurista.
+
+![Piirros pelin vedonlyöntikioskista](/img/projects/sportsbook-kiosk.svg)
 
 Vedonlyöntiyhtiö on jokaisen vedon vastapuoli samaan tapaan kuin markkinatakaaja. Se ansaitsee kertoimiin rakennetun marginaalin ja kantaa kahta riskiä: yhteen lopputulokseen kasautuvaa maksuvastuuta ja pelaajia, jotka hinnoittelevat tapahtumat paremmin kuin se itse. Rakennan simulaattoria vedonlyöntiyhtiön trading-tiimin työstä eli kertoimien hinnoittelusta ja riskienhallinnasta, jotta opin, miten riskityö sujuu päivästä toiseen, ja voin testata seurantatyökaluja, joita rakentaisin tiimille.
 

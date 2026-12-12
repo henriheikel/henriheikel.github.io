@@ -1,0 +1,32 @@
+{% include lang.html %}
+<div class="hero">
+  <div>
+    <h1>{{ site.title }}</h1>
+    <p>{{ t.intro }}</p>
+    <a href="#projects">{{ t.explore }}</a>
+  </div>
+  <img class="portrait" src="{{ "/img/henri-heikel.jpg" | relative_url }}" width="480" height="480" alt="{{ site.title }}">
+</div>
+
+<section class="projects" id="projects">
+  <h2>{{ t.projects_title }}</h2>
+  {% for p in site.data.projects %}
+  {% assign post_url = nil %}{% if p.ref %}{% for post in site.posts %}{% if post.ref == p.ref and post.lang == lang %}{% assign post_url = post.url %}{% endif %}{% endfor %}{% endif %}
+  <article>
+    <img src="{{ p.image | relative_url }}" width="1920" height="1080" loading="lazy" alt="">
+    <div>
+      <h3>{% if post_url %}<a href="{{ post_url | relative_url }}">{{ p.title[lang] }}</a>{% else %}{{ p.title[lang] }}{% endif %}</h3>
+      <p>{{ p.question[lang] }}</p>
+      <p class="meta">{{ p.status[lang] }}</p>
+      {% if p.play %}<p><a class="play" href="{{ p.play | relative_url }}">{{ t.play }}</a></p>{% endif %}
+      <details>
+        <summary>{{ t.details }}</summary>
+        <p>{{ p.more[lang] }}</p>
+        {% if post_url %}<p><a href="{{ post_url | relative_url }}">{{ t.writeup }}</a></p>{% endif %}
+      </details>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+{% include home-writing.html %}

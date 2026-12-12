@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Building an AI SQL Agent On A Live Cloud-Based Database
-image: "/posts/gen-ai-sql-agent-title-img.png"
+image: "/posts/gen-ai-sql-agent-title-img.webp"
 tags: [GenAI, SQL, Agents, Python, LangChain, PostgreSQL]
 lang: en
 ref: sql-agent-bot

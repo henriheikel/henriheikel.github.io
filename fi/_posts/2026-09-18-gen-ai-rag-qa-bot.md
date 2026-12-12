@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Asiakaspalvelun tekoälyavustaja RAG-menetelmällä
-image: "/posts/gen-ai-rag-title-img.png"
+image: "/posts/gen-ai-rag-title-img.webp"
 tags: [GenAI, RAG, LLMs, Python, LangChain]
 lang: fi
 ref: rag-qa-bot

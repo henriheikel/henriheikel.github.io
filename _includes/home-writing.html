@@ -1,8 +1,8 @@
 {% include lang.html %}{% assign w = site.data.writing %}
 {% assign featured = "" | split: "" %}{% for g in w.groups %}{% for a in g.articles %}{% if a.featured %}{% assign featured = featured | push: a %}{% endif %}{% endfor %}{% endfor %}
 {% assign featured = featured | sort: "featured" %}
-<section class="home-section home-writing">
-  <h2 class="home-section-title">{% if lang == 'fi' %}Valitut kirjoitukset{% else %}Selected writing{% endif %}</h2>
+<section class="writing-selected" id="writing">
+  <h2>{{ t.writing_title }}</h2>
   <ul class="writing-list">
     {% for a in featured %}{% if lang == 'fi' %}{% assign a_title = a.title_fi %}{% assign a_desc = a.short_fi | default: a.desc_fi %}{% else %}{% assign a_title = a.title_en %}{% assign a_desc = a.short_en | default: a.desc_en %}{% endif %}
     <li class="writing-item">
@@ -11,5 +11,5 @@
     </li>
     {% endfor %}
   </ul>
-  <p class="home-more"><a href="{{ t.writing_url | relative_url }}">{% if lang == 'fi' %}Kaikki kirjoitukset (suomeksi) →{% else %}All writing (in Finnish) →{% endif %}</a></p>
+  <p class="more"><a href="{{ t.writing_url | relative_url }}">{{ t.writing_all }}</a></p>
 </section>

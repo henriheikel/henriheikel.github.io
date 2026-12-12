@@ -1,13 +1,17 @@
 ---
 layout: post
 title: "Sportsbook Trading Risk Simulator (in development)"
-image: "/posts/sportsbook-simulator-title.png"
+image: "/posts/sportsbook-simulator-title.webp"
 tags: [SQL, PostgreSQL, Python, Risk]
 lang: en
 ref: sportsbook-simulator
 ---
 
 This project is in development, and the first release is planned for January 2027. This page describes what I am building and how I will test it. Code and results will follow in a public repository.
+
+You can already [play an early version of the trading desk](/play/sportsbook/) in your browser. The game is in Finnish for now. You price matches, set stake limits and assess customers, and each evening it shows how much of the result came from your decisions and how much from luck.
+
+![A drawing of the betting kiosk from the game](/img/projects/sportsbook-kiosk.svg)
 
 A sportsbook takes the other side of every bet, much like a market maker. It earns the margin built into the odds and carries two risks: exposure that piles up on one outcome, and customers who price events better than the book does. I am building a simulator of a sportsbook trading desk to learn how its risk work runs day to day, and to test the monitoring tools I would build for it.
 
