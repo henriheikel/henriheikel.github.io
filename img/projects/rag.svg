@@ -18,13 +18,7 @@
 <rect x="356" y="200" width="57" height="23" rx="12" fill="#103941"/>
 <circle cx="224" cy="162" r="55" fill="#103941"/><circle cx="224" cy="162" r="46" fill="#54c7ac"/><circle cx="224" cy="162" r="32" fill="#007766"/><circle cx="224" cy="162" r="18" fill="#103941"/>
 <path d="M67 262L261 286 458 249 435 395 263 422 88 402Z" fill="#103941"/>
-<g id="kiri" transform="translate(120 231) scale(1.16) rotate(-13) translate(-16 -16)"><g><path d="M12 20L3 1 1 10 3 10 0 12 9 23Z" fill="#10283b"/><path d="" fill="none" stroke="#10283b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M6 17Q10 19 13 13C14 4 25 3 27 12L27 17C26 30 8 30 6 17Z" fill="#10283b"/>
- <path d="M25 13L32 16 25 18Z" fill="#f7a523"/>
- <circle cx="20.7" cy="13" r="5.1" fill="#fff9e6"/><circle cx="22" cy="12.5" r="2.4" fill="#10283b"/>
- <path d="M7 18Q12 17 16 19Q12 24 7 18Z" fill="#447486"/>
- 
- </g></g><path d="M75 248L259 279 449 241 429 385 262 413 96 392Z" fill="#45b49b"/>
+<path d="M75 248L259 279 449 241 429 385 262 413 96 392Z" fill="#45b49b"/>
 <path d="M87 238Q174 226 261 277Q341 229 438 231L417 380Q342 372 263 403Q191 371 106 380Z" fill="#fffbea"/>
 <path d="M261 278L263 402" stroke="#e0cba6" stroke-width="5"/>
 <g stroke="#94b7ae" stroke-width="8" fill="none"><path d="M118 267l106 15M124 288l101 13M128 310l69 8M150 334l75 8M156 355l54 5"/></g>

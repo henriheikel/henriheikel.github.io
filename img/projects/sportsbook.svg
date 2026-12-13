@@ -18,10 +18,4 @@
 <circle cx="319" cy="146" r="9" fill="#ffb928"/>
 <path d="M323 147l6 27 6-7 7 10 6-4-8-10 10-2Z" fill="#fffdf8" stroke-width="2.1"/>
 <g transform="translate(90 156) scale(1)"><g transform="skewX(24)"><path fill="#fffdf8" d="M0 0H68V44H0Z"/><path d="M8 8H59" stroke="#b3321f" stroke-width="4"/><path d="M9 15h5v5H9ZM21 18h35" fill="none" stroke-width="1.5"/><path d="M9 24h5v5H9ZM21 27h35" fill="none" stroke-width="1.5"/><path d="M9 33h5v5H9ZM21 36h35" fill="none" stroke-width="1.5"/></g></g>
-</g><g id="kiri" transform="translate(347 92) scale(1.1) scale(1 -1) translate(-16 -16)"><g><path d="M12 20L3 1 1 10 3 10 0 12 9 23Z" fill="#10283b"/><path d="M12 23L8 30h-4M18 22l1 8h-4" fill="none" stroke="#10283b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M6 17Q10 19 13 13C14 4 25 3 27 12L27 17C26 30 8 30 6 17Z" fill="#10283b"/>
- <path d="M25 13L32 16 25 18Z" fill="#f7a523"/>
- <circle cx="20.7" cy="13" r="5.1" fill="#fff9e6"/><circle cx="22" cy="12.5" r="2.4" fill="#10283b"/>
- <path d="M7 18Q12 17 16 19Q12 24 7 18Z" fill="#447486"/>
- 
- </g></g></svg>
+</g></svg>

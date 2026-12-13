@@ -81,13 +81,87 @@ p + p { margin-top: 14px; }
 .tags-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .post-nav { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); }
 
-/* Kiri, a small bird hidden once per page for the reader to find. */
-.writing-selected .writing-item:nth-child(2), .page-post .site-footer, .kiri-line { position: relative; }
-.writing-selected .writing-item:nth-child(2)::after, .page-post .site-footer::after, .kiri-line::after { content: ""; position: absolute; pointer-events: none; background: center / contain no-repeat; }
-.writing-selected .writing-item:nth-child(2)::after { width: 20px; height: 20px; right: 12px; top: -17px; background-image: url("../../img/kiri/piilo-2.svg"); }
-.page-post .site-footer::after { width: 16px; height: 16px; right: calc(var(--pad) + 24px); top: -16px; background-image: url("../../img/kiri/piilo-1.svg"); }
+/* Piiloeläimet */
+.writing .writing-group:first-of-type { margin-bottom: 26px; }
+.writing .writing-list:first-of-type > li:first-child { padding-top: 26px; }
 .kiri-line { border-top: 1px solid var(--line); margin: 40px 0 24px; }
-.kiri-line::after { width: 24px; height: 24px; left: calc(30% - 24px); bottom: 2px; background-image: url("../../img/kiri/piilo-3.svg"); }
+.tags > hr:first-of-type { margin-top: 40px; overflow: visible; }
+
+:is(
+  .writing-selected .writing-item:nth-child(2),
+  .writing .writing-list:first-of-type > li:first-child,
+  .page-post .site-footer[data-ref],
+  .kiri-line,
+  .tags > hr:first-of-type
+) { position: relative; }
+
+:is(
+  .writing-selected .writing-item:nth-child(2),
+  .writing .writing-list:first-of-type > li:first-child,
+  .page-post .site-footer[data-ref],
+  .kiri-line,
+  .tags > hr:first-of-type
+)::after {
+  content: "";
+  position: absolute;
+  width: var(--koko, 0px);
+  height: var(--koko, 0px);
+  background: var(--kuva, none) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.writing-selected .writing-item:first-child { padding-bottom: 36px; }
+.writing-selected .writing-item:nth-child(2)::after {
+  --kuva: url("../../img/piilot/hiiri.svg");
+  --koko: 28px;
+  width: 46px;
+  min-width: 46px;
+  height: 28px;
+  right: 12px;
+  top: -28px;
+}
+.writing .writing-list:first-of-type > li:first-child::after {
+  --kuva: url("../../img/piilot/ankka.svg");
+  --koko: 28px;
+  right: 8%;
+  top: -15px;
+}
+.page-post .site-footer[data-ref="sportsbook-simulator"]::after {
+  --kuva: url("../../img/piilot/pingviini.svg");
+  --koko: 28px;
+  left: calc(var(--pad) + 16px);
+  top: -28px;
+}
+.page-post .site-footer[data-ref="risk-model"]::after {
+  --kuva: url("../../img/piilot/siili.svg");
+  --koko: 26px;
+  right: calc(var(--pad) + 32px);
+  top: -26px;
+}
+.page-post .site-footer[data-ref="sql-agent-bot"]::after {
+  --kuva: url("../../img/piilot/capybara.svg");
+  --koko: 28px;
+  right: 32%;
+  top: -26px;
+}
+.page-post .site-footer[data-ref="rag-qa-bot"]::after {
+  --kuva: url("../../img/piilot/pupu.svg");
+  --koko: 26px;
+  left: 36%;
+  top: -20px;
+}
+.kiri-line::after {
+  --kuva: url("../../img/piilot/etana.svg");
+  --koko: 28px;
+  left: 26%;
+  top: -26px;
+}
+.tags > hr:first-of-type::after {
+  --kuva: url("../../img/piilot/toukka.svg");
+  --koko: 26px;
+  right: 19%;
+  top: -26px;
+}
 
 @container (max-width: 740px) {
   .hero, .projects, .writing-selected { --pad: 6cqw; }
