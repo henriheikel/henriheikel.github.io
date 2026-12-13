@@ -12,7 +12,7 @@
 - image: /img/projects/sportsbook.svg
   ref: sportsbook-simulator
   play: /play/sportsbook/
-  status: {en: "Playable prototype, in development", fi: "Pelattava prototyyppi, kehitteillä"}
+  status: {en: "Personal project · Python and PostgreSQL", fi: "Oma projekti · Python ja PostgreSQL"}
   title: {en: "Sportsbook simulator", fi: "Vedonlyöntisimulaattori"}
   question:
     en: "How much could a bookmaker lose if all the favourites win?"
